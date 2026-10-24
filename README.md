@@ -71,6 +71,18 @@ disabled” PowerShell error.
 No environment file is required to build or use the web app. Sarvam credentials
 are optional and used only by the offline/build-time audio workflow.
 
+## macOS / Linux setup
+
+```sh
+npm ci
+npm run dev
+```
+
+Any recent Node.js (22 is what the project is validated on) works with plain
+`node`/`npm`. `package.json` also carries a `volta` pin; if you use
+[Volta](https://volta.sh), it selects that Node version automatically. Volta
+is optional — other tools ignore the pin.
+
 ## Commands
 
 ```powershell
