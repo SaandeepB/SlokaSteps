@@ -56,3 +56,9 @@ py -3.11 run_p4_p5_tests.py
    large step up from synthetic input but is still not the product's actual
    user population. For a child-facing result this remains the real blocker
    (COPPA + DPDP verifiable-consent corpus, per `01`/`05`).
+
+## Mac scripts (added 2026-10-24) — `scripts/mac/`
+
+Run with the environment from `~/SlokaSteps/ml/env.sh`; heavy data lives in `~/SlokaSteps/ml`, not here. None of the original scripts above were edited.
+`safe_extract_nemo.py`, `extract_exact_held_out_clips.py` (fixes the non-reproducible clip selection), `run_baseline_repro.py`, `ctc_only_generic.py`,
+`run_model_eval.py`, `resume_after_gate.sh`, `mps_vs_cpu_correctness.py`, `bench_train_step.py`, `bench_grid.py`, `summarise_bench.py`. See reports `12`–`14`.

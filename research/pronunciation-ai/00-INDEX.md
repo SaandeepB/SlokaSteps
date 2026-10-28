@@ -24,6 +24,20 @@ _Resources: Su-śrotā Sanskrit ASR + dataset, Vāgdhenu chant TTS, Vāgbodhinī
 
 ---
 
+## UPDATE 2026-10-24 — Path B (fine-tune AI4Bharat's MIT model) steps 2–4, run on the owner's Mac
+
+Reports `12`, `13`, `14`. Same rule as above: every number is measured by running the named script, or labelled a quoted claim, or labelled an extrapolation.
+Heavy files live in `~/SlokaSteps/ml` (outside the repo). Entry point for a cold reader: `SUMMARY.md`.
+
+- **S12 — the Mac environment works** (torch 2.14.1 + MPS, stock NeMo 3.0.0, `hf` CLI); the CTC-only reconstruction loads the checkpoint strictly (0 missing / 0 unexpected keys) and MPS inference equals CPU on 16/16 clips. → `12`
+- **S13 — the Windows baseline reproduces exactly on macOS**: 16/16 identical hypotheses, identical CER/WER/SN-WER and every P4/P5 tally (incl. wrong-sloka = 100% false `incorrect`). Two defects in the *old* material found: `extract_held_out_clips.py` is not reproducible (unstable sort over tied durations picked 10/16 different clips on re-run), and `10`'s "median 3.85%" should read 2.99%. → `13`
+- **S14 — local fine-tuning is practical**: measured 85–97 (fp32) / 110–173 (bf16/fp16) audio-seconds per wall-second on MPS vs 14 on CPU; no CPU fallbacks; memory caps batches at ~160 s (fp32) / ~240 s (bf16). Extrapolated ~6–11 min per epoch on the real 17.4 h dataset. A 3–5× intermittent GPU slowdown was observed once (cause unknown). → `14`
+
+New blocker **B6 — AI4Bharat base-model baseline**: blocked only on the owner accepting the HF gate + `hf auth login`; harness is written and dry-run-verified; one command resumes (`13` §5).
+**D3 is superseded** for Path B: the owner will not approach the Su-śrotā author; Su-śrotā weights are used for local comparison only, never shipped.
+
+---
+
 ## SETTLED — actionable now
 
 - **S1 — the "verify, don't transcribe" approach is real and shipped.** Su-śrotā
@@ -181,4 +195,7 @@ experiment log, with a link and a quote.**
 | `09-parameter-count-and-decode-path-execution.md` | **2026-09-15, measured.** 129 M params confirmed (not 600 M) 3 ways. `restore_from()` diagnosed in full — 3 exact NeMo-incompatibility errors — and a working CTC-only reconstruction built, verified zero missing/unexpected keys. |
 | `10-real-audio-verify-consensus-abstain-hard-negatives.md` | **2026-09-15, measured, on 16 real CC-BY-4.0 clips.** Proxy false-positive rate 2.1%; corruption detection 100% caught / 3.3% neighbour contamination; **wrong-sloka hard negative = 100% false `incorrect`, 0% abstain** — the coverage-gate gap is now confirmed, not just predicted. CER roughly replicates the card's own claim; SN-WER is not comparable (methodology differs). |
 | `11-onnx-on-device-feasibility.md` | **2026-09-15, measured.** Directly answers D2's on-device question. ONNX export succeeds for encoder+CTC (standard ops); preprocessor export fails (`torch.stft` complex-type limit, diagnosed). fp16 = accuracy-free, ~211–215 MB compressed; int8 = smaller but **worse accuracy AND ~5× slower** on this CPU. Native CPU RTF≈0.07–0.08 stated as an explicit lower bound; real WASM speed cited as an open ~4×–40× range from named sources, not measured. Verdict: **viable-with-caveats**, with a named, concrete next test. |
+| `12-mac-environment.md` | **2026-10-24, measured.** One-folder ML environment on the M5 Pro Mac; exact versions; MPS works; CTC-only loader works; strays outside the folder listed. |
+| `13-baseline-susrota-repro-and-ai4bharat-harness.md` | **2026-10-24, measured.** Su-śrotā baseline reproduces exactly; two defects in old material; AI4Bharat card/licence facts; generic harness dry-run-verified; blocked-on-owner resume command. |
+| `14-mac-training-benchmark.md` | **2026-10-24, measured + labelled extrapolation.** Forward+backward+AdamW timing on MPS/CPU, fp32/bf16/fp16, memory limits, fallback check, throttling anomaly, local-vs-cloud framing. |
 | `scripts/` | From-scratch harness. Non-ML scripts run & pass. **2026-09-15: the ASR scripts now run too** — `load_susrota_ctc.py` (the working loader), `extract_held_out_clips.py`, `run_holdout_decode.py`, `run_p4_p5_tests.py`, `run_onnx_pipeline.py` (new, ONNX timing+accuracy). `models/` and `clips/*.wav` are git-ignored (~3.4 GB incl. 3 ONNX variants + compressed copies, re-derivable). `SETUP.md` is now historical for the install step (done) but still accurate for what's still missing (ffmpeg, generic-baseline checkpoint, child audio). |
