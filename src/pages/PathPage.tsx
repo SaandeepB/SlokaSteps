@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Check, Flame, Lock, Play, Sparkles, Star } from 'lucide-react'
+import { Check, Flame, Info, Lock, Play, Sparkles, Star } from 'lucide-react'
 import { SLOKAS } from '../content/slokas'
 import { useAppState } from '../hooks/useAppState'
 import { useTranslation } from '../hooks/useTranslation'
@@ -27,10 +27,10 @@ const stateLabelKeys: Record<LessonAvailability, TranslationKey> = {
   'coming-soon': 'stateComingSoon',
 }
 
-const editorialStatusLabels: Record<Sloka['contentStatus'], string> = {
-  draft: 'Draft',
-  'editorial-review': 'Editorial review',
-  approved: 'Approved',
+const editorialStatusKeys: Record<Sloka['contentStatus'], TranslationKey> = {
+  draft: 'contentStatusDraft',
+  'editorial-review': 'contentStatusReview',
+  approved: 'contentStatusApproved',
 }
 
 export function PathPage() {
@@ -95,6 +95,13 @@ export function PathPage() {
         }}
       />
 
+      {SLOKAS.some((sloka) => sloka.contentStatus !== 'approved') && (
+        <p className="flex items-start gap-2 rounded-2xl bg-cream-100 px-4 py-3 text-sm text-ink-700">
+          <Info size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-teal-700" />
+          {t('pathReviewNote')}
+        </p>
+      )}
+
       <ol className="flex flex-col gap-4">
         {SLOKAS.map((sloka, index) => (
           <PathNode
@@ -117,13 +124,13 @@ function PathNode({ sloka, offsetRight }: { sloka: Sloka; offsetRight: boolean }
   const percent = getCompletionPercent(sloka, progress)
   const stateLabel = t(stateLabelKeys[availability])
   const clickable = availability !== 'locked'
-  const accessibleLabel = `${sloka.title}. ${stateLabel}. ${
-    editorialStatusLabels[sloka.contentStatus]
-  }`
+  const accessibleLabel = `${sloka.title}. ${stateLabel}. ${t(
+    editorialStatusKeys[sloka.contentStatus],
+  )}`
 
   const stateIcon = {
     locked: <Lock size={22} aria-hidden="true" className="text-ink-500" />,
-    available: <Play size={22} aria-hidden="true" className="text-teal-600" />,
+    available: <Play size={22} aria-hidden="true" className="text-white" fill="currentColor" />,
     'in-progress': <Play size={22} aria-hidden="true" className="text-saffron-600" />,
     completed: <Check size={22} aria-hidden="true" className="text-leaf-700" />,
     'coming-soon': <Star size={22} aria-hidden="true" className="text-lavender-500" />,
@@ -140,10 +147,16 @@ function PathNode({ sloka, offsetRight }: { sloka: Sloka; offsetRight: boolean }
               ? 'border-cream-200 opacity-70'
               : availability === 'coming-soon'
                 ? 'border-lavender-300 border-dashed'
-                : 'border-cream-200 hover:border-teal-300'
+                : 'border-teal-500 ring-4 ring-teal-100 hover:border-teal-600'
       }`}
     >
-      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-cream-200 bg-cream-50">
+      <span
+        className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 ${
+          availability === 'available'
+            ? 'border-teal-600 bg-teal-600 shadow-soft'
+            : 'border-cream-200 bg-cream-50'
+        }`}
+      >
         {stateIcon}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -154,15 +167,6 @@ function PathNode({ sloka, offsetRight }: { sloka: Sloka; offsetRight: boolean }
         <span className="text-sm text-ink-700">
           {stateLabel}
           {availability === 'in-progress' && ` · ${t('percentComplete', { percent })}`}
-        </span>
-        <span
-          className={`w-fit rounded-full px-2 py-0.5 text-xs font-semibold ${
-            sloka.contentStatus === 'approved'
-              ? 'bg-leaf-100 text-leaf-700'
-              : 'bg-lavender-100 text-lavender-700'
-          }`}
-        >
-          {editorialStatusLabels[sloka.contentStatus]}
         </span>
         {(progress?.bestStars ?? 0) > 0 && (
           <StarDisplay stars={progress?.bestStars ?? 0} size={18} />

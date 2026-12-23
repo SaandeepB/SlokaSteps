@@ -1,5 +1,5 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Bookmark, Clock, GraduationCap, ListChecks } from 'lucide-react'
+import { Bookmark, Clock, GraduationCap, Info, ListChecks } from 'lucide-react'
 import { getSlokaById, SLOKAS } from '../content/slokas'
 import { useAppState } from '../hooks/useAppState'
 import { useChantCoach } from '../hooks/useChantCoach'
@@ -127,13 +127,9 @@ export function LessonOverviewPage() {
       </div>
 
       {sloka.contentStatus !== 'approved' && (
-        <p
-          role="status"
-          className="rounded-2xl border border-lavender-300 bg-lavender-100 p-3 text-sm font-semibold text-lavender-700"
-        >
-          {sloka.contentStatus === 'draft' ? 'Draft content' : 'Editorial review'} —
-          this lesson is a clearly marked prototype and is not yet editorially
-          approved.
+        <p className="flex items-start gap-2 rounded-2xl bg-cream-100 px-4 py-3 text-sm text-ink-700">
+          <Info size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-teal-700" />
+          {t('lessonReviewNote')}
         </p>
       )}
 

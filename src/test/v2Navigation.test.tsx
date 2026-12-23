@@ -34,7 +34,7 @@ describe('V2 learning navigation', () => {
     expect(screen.getByRole('heading', { name: 'Mahabharata' })).toBeInTheDocument()
   })
 
-  it('shows the editorial status of every sloka path node', () => {
+  it('labels prototype content once on the path and per node for assistive tech', () => {
     renderWithProviders(
       <Routes>
         <Route path="/slokas" element={<PathPage />} />
@@ -42,9 +42,18 @@ describe('V2 learning navigation', () => {
       { route: '/slokas', state: makeStateWithProfile() },
     )
 
+    // One gentle visible note instead of a status chip on every card.
+    expect(
+      screen.getByText(/These lessons are an early version/),
+    ).toBeInTheDocument()
+    expect(screen.queryAllByText('Editorial review')).toHaveLength(0)
+    // The status is still announced with every node's accessible name:
     // 7 original interactive lessons + Shuklam Baradharam + Shivashtakam.
-    expect(screen.getAllByText('Editorial review')).toHaveLength(9)
-    expect(screen.getAllByText('Draft')).toHaveLength(2)
+    expect(
+      screen.getAllByRole('link', { name: /\. Editorial review$/ }),
+    ).toHaveLength(1)
+    expect(screen.getAllByRole('img', { name: /\. Editorial review$/ })).toHaveLength(8)
+    expect(screen.getAllByRole('link', { name: /\. Draft$/ })).toHaveLength(2)
     expect(
       screen.getByRole('link', {
         name: 'Saraswati Namastubhyam. Ready to start. Editorial review',

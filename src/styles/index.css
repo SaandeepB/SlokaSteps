@@ -146,6 +146,20 @@ body {
   border-radius: 6px;
 }
 
+/* The main region receives programmatic focus on route changes (so screen
+   readers start at the new page). It is not an interactive control, so it
+   should not draw a ring around the whole page. */
+#main-content:focus,
+#main-content:focus-visible {
+  outline: none;
+}
+
+/* Native radios and checkboxes use the brand colour instead of browser blue. */
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: var(--color-teal-600);
+}
+
 /* Reduced motion: honor both the OS preference and the in-app setting
    (a .reduce-motion class on the app root). */
 @media (prefers-reduced-motion: reduce) {

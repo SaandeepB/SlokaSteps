@@ -13,11 +13,13 @@ import {
 } from '../content/stories'
 import { useAppState } from '../hooks/useAppState'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useTranslation } from '../hooks/useTranslation'
 import { storyRoutes } from '../routes/storyPaths'
 
 export function StoriesPage() {
   const { state, dispatch } = useAppState()
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const language = state.preferences.displayLanguage
   useDocumentTitle('Stories')
 
@@ -80,20 +82,26 @@ export function StoriesPage() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-3 text-sm font-semibold text-ink-700">
-                <span>
-                  {completed} of {chapters.length} chapters
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Clock size={17} aria-hidden="true" />
-                  About {estimatedMinutes} min
-                </span>
-              </div>
-              <ProgressBar
-                value={completed}
-                max={Math.max(1, chapters.length)}
-                label={`${resolveLocalizedText(epic.title, language)} progress`}
-              />
+              {!unavailableInProduction && (
+                <>
+                  <div className="flex flex-wrap gap-3 text-sm font-semibold text-ink-700">
+                    <span>
+                      {chapters.length === 1
+                        ? t('storyChapterProgressOne', { completed })
+                        : t('storyChaptersProgress', { completed, total: chapters.length })}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock size={17} aria-hidden="true" />
+                      {t('storyMinutes', { min: estimatedMinutes })}
+                    </span>
+                  </div>
+                  <ProgressBar
+                    value={completed}
+                    max={Math.max(1, chapters.length)}
+                    label={`${resolveLocalizedText(epic.title, language)} progress`}
+                  />
+                </>
+              )}
 
               <StoryReviewNotice status={epic.contentStatus} />
 
@@ -102,14 +110,14 @@ export function StoriesPage() {
                   aria-disabled="true"
                   className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-cream-100 px-5 font-bold text-ink-700"
                 >
-                  Coming soon
+                  {t('stateComingSoon')}
                 </span>
               ) : (
                 <Link
                   to={storyRoutes.epic(epic.id)}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-teal-600 px-5 font-bold text-white shadow-soft hover:bg-teal-700"
                 >
-                  {completed > 0 ? 'Continue path' : 'Explore path'}
+                  {completed > 0 ? t('storyContinue') : t('storyExplore')}
                   <ArrowRight size={20} aria-hidden="true" />
                 </Link>
               )}

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Bookmark, Search, Sparkles } from 'lucide-react'
 import { Card } from '../components/common/Card'
+import { Mitra } from '../components/common/Mitra'
 import { LearningModeSelector } from '../components/learn/LearningModeSelector'
 import { SLOKAS } from '../content/slokas'
 import {
@@ -14,6 +15,7 @@ import { useAppState } from '../hooks/useAppState'
 import { useTranslation } from '../hooks/useTranslation'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { routes } from '../routes/paths'
+import { getLessonAvailability } from '../utils/progression'
 
 interface SearchResult {
   id: string
@@ -98,23 +100,56 @@ export function LearnPage() {
       state.progress.storyChapters[chapter.id]?.status === 'in-progress',
   )
 
+  const nextAvailableSloka = SLOKAS.find(
+    (sloka) =>
+      getLessonAvailability(sloka, state.progress.slokas, SLOKAS) === 'available',
+  )
+  const allPlayableSlokasDone = SLOKAS.every((sloka) => {
+    const availability = getLessonAvailability(sloka, state.progress.slokas, SLOKAS)
+    return availability === 'completed' || availability === 'coming-soon'
+  })
+
   const recommendation = inProgressSloka
     ? {
-        title: `Continue ${inProgressSloka.title}`,
-        body: 'Pick up at your saved step whenever you are ready.',
+        title: t('suggestionContinueSloka', { title: inProgressSloka.title }),
+        body: t('suggestionContinueSlokaBody'),
         to: routes.lesson(inProgressSloka.id),
       }
     : inProgressStory
       ? {
-          title: `Continue ${resolveLocalizedText(inProgressStory.chapter.title, language)}`,
-          body: 'Return to the next calm story moment.',
+          title: t('suggestionContinueStory', {
+            title: resolveLocalizedText(inProgressStory.chapter.title, language),
+          }),
+          body: t('suggestionContinueStoryBody'),
           to: routes.storyChapter(inProgressStory.epic.id, inProgressStory.chapter.id),
         }
-      : {
-          title: mode === 'stories' ? 'Begin a short story chapter' : 'Take one small sloka step',
-          body: 'A few focused minutes is a wonderful way to learn today.',
-          to: mode === 'stories' ? routes.stories : routes.slokas,
-        }
+      : mode === 'stories'
+        ? {
+            title: t('suggestionDefaultStory'),
+            body: t('suggestionDefaultBody'),
+            to: routes.stories,
+          }
+        : nextAvailableSloka
+          ? {
+              title: t('suggestionStartSloka', { title: nextAvailableSloka.title }),
+              body: t('suggestionStartSlokaBody', {
+                n: nextAvailableSloka.order,
+                min: nextAvailableSloka.estimatedMinutes,
+              }),
+              to: routes.lesson(nextAvailableSloka.id),
+              action: t('start'),
+            }
+          : allPlayableSlokasDone
+            ? {
+                title: t('suggestionAllDone'),
+                body: t('suggestionAllDoneBody'),
+                to: routes.practice,
+              }
+            : {
+                title: t('suggestionDefaultSloka'),
+                body: t('suggestionDefaultBody'),
+                to: routes.slokas,
+              }
 
   return (
     <div
@@ -122,12 +157,17 @@ export function LearnPage() {
         state.profile?.ageBand === '4-6' ? 'text-lg' : ''
       }`}
     >
-      <header className="flex flex-col gap-2">
-        <p className="text-sm font-bold uppercase tracking-wide text-saffron-700">
-          Namaste, {state.profile?.nickname}
-        </p>
-        <h1 className="text-3xl font-extrabold text-teal-700">{t('learn')}</h1>
-        <p className="text-ink-700">Choose a calm path and learn one small step at a time.</p>
+      <header className="flex items-center gap-4">
+        <Mitra size={72} decorative />
+        <div className="flex flex-col gap-1">
+          <p className="text-sm font-bold uppercase tracking-wide text-saffron-700">
+            {state.profile?.nickname
+              ? t('learnGreeting', { name: state.profile.nickname })
+              : t('learnGreetingNoName')}
+          </p>
+          <h1 className="text-3xl font-extrabold text-teal-700">{t('learn')}</h1>
+          <p className="text-ink-700">{t('learnIntro')}</p>
+        </div>
       </header>
 
       <LearningModeSelector
@@ -140,7 +180,7 @@ export function LearnPage() {
       <Card className="flex flex-col gap-3 border-saffron-200 bg-saffron-50">
         <span className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-saffron-700">
           <Sparkles size={18} aria-hidden="true" />
-          Today’s gentle suggestion
+          {t('suggestionLabel')}
         </span>
         <h2 className="text-xl font-bold text-ink-900">{recommendation.title}</h2>
         <p className="text-ink-700">{recommendation.body}</p>
@@ -148,7 +188,7 @@ export function LearnPage() {
           to={recommendation.to}
           className="inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-2xl bg-teal-600 px-5 font-bold text-white hover:bg-teal-700"
         >
-          {t('continueAction')}
+          {'action' in recommendation ? recommendation.action : t('continueAction')}
           <ArrowRight size={20} aria-hidden="true" />
         </Link>
       </Card>
@@ -163,13 +203,13 @@ export function LearnPage() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Sloka, chapter, character, or value"
+          placeholder={t('searchPlaceholder')}
           className="min-h-12 rounded-xl border-2 border-cream-300 px-4 text-base"
         />
         {query && (
           <div aria-live="polite">
             {searchResults.length === 0 ? (
-              <p className="text-sm text-ink-500">No matching learning content yet.</p>
+              <p className="text-sm text-ink-500">{t('searchNoResults')}</p>
             ) : (
               <ul className="flex flex-col gap-2">
                 {searchResults.map((result) => (
@@ -192,10 +232,12 @@ export function LearnPage() {
         )}
       </Card>
 
-      <p className="inline-flex items-center gap-2 text-sm font-semibold text-ink-700">
-        <Bookmark size={18} aria-hidden="true" />
-        {state.progress.bookmarks.length} {t('bookmarks').toLocaleLowerCase()} saved on this device
-      </p>
+      {state.progress.bookmarks.length > 0 && (
+        <p className="inline-flex items-center gap-2 text-sm font-semibold text-ink-700">
+          <Bookmark size={18} aria-hidden="true" />
+          {t('bookmarks')}: {t('bookmarksSavedCount', { count: state.progress.bookmarks.length })}
+        </p>
+      )}
     </div>
   )
 }

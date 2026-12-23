@@ -343,6 +343,47 @@ export const en = {
     skipToContent: 'Skip to content',
     starsAria: '{stars} of 3 stars',
     closeDialog: 'Close',
+
+    // Welcome highlights
+    welcomeHighlightListen: 'Listen to each line',
+    welcomeHighlightChant: 'Chant along with Mitra',
+    welcomeHighlightBadges: 'Earn stars and badges',
+
+    // Learn hub
+    learnGreeting: 'Namaste, {name}!',
+    learnGreetingNoName: 'Namaste!',
+    learnIntro: 'Choose a calm path and learn one small step at a time.',
+    suggestionLabel: 'Your next step',
+    suggestionContinueSloka: 'Continue {title}',
+    suggestionContinueSlokaBody: 'Pick up at your saved step whenever you are ready.',
+    suggestionContinueStory: 'Continue {title}',
+    suggestionContinueStoryBody: 'Return to the next calm story moment.',
+    suggestionStartSloka: 'Start {title}',
+    suggestionStartSlokaBody: 'Lesson {n} · about {min} minutes. Mitra will guide you.',
+    suggestionDefaultSloka: 'Take one small sloka step',
+    suggestionDefaultStory: 'Begin a short story chapter',
+    suggestionDefaultBody: 'A few focused minutes is a wonderful way to learn today.',
+    suggestionAllDone: 'You finished every lesson so far!',
+    suggestionAllDoneBody: 'Practise a favourite sloka, or explore the path again.',
+    searchPlaceholder: 'Sloka, chapter, character, or value',
+    searchNoResults: 'No matching learning content yet.',
+    bookmarksSavedCount: '{count} saved on this device',
+
+    // Content review status (prototype content)
+    pathReviewNote:
+      'These lessons are an early version. The Sanskrit text and meanings are still being reviewed.',
+    lessonReviewNote:
+      'Early version — the Sanskrit text and meaning of this lesson are still being reviewed.',
+    contentStatusDraft: 'Draft',
+    contentStatusReview: 'Editorial review',
+    contentStatusApproved: 'Approved',
+
+    // Stories hub
+    storyChaptersProgress: '{completed} of {total} chapters',
+    storyChapterProgressOne: '{completed} of 1 chapter',
+    storyMinutes: 'About {min} min',
+    storyExplore: 'Explore path',
+    storyContinue: 'Continue path',
   },
 } as const
 
