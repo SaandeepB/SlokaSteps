@@ -384,6 +384,16 @@ export const en = {
     storyMinutes: 'About {min} min',
     storyExplore: 'Explore path',
     storyContinue: 'Continue path',
+
+    chantAudioComingSoon:
+      'Chant audio for this part is coming soon. You can read the line and continue.',
+
+    // Generated chant voice and credits
+    voiceNoteChant:
+      'Chanted by Vāgdhenu, a generated Sanskrit chant voice — not a Sanskrit teacher.',
+    creditsHeading: 'Credits',
+    creditsChantVoice:
+      'Sloka chanting: generated with Vāgdhenu, a Sanskrit chant voice by Prof. Prathosh, Indian Institute of Science, Bengaluru (Apache-2.0, github.com/prathoshap/vagdhenu), built on AI4Bharat IndicF5 and NVIDIA BigVGAN. The recordings were made on our own computer and checked by the Sloka Steps team. They are not a recording of a Sanskrit teacher.',
   },
 } as const
 

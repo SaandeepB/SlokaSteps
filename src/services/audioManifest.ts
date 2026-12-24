@@ -32,6 +32,7 @@ const languages = new Set<AudioLanguage>([
 const sources = new Set<AudioSource>([
   'human',
   'sarvam',
+  'vagdhenu',
   'suno',
   'google',
   'azure',
@@ -159,6 +160,9 @@ export function validateAudioManifest(value: unknown): AudioManifestValidation {
 
 const sourcePriority: Record<AudioSource, number> = {
   human: 600,
+  // The owner-approved generated chant voice ranks above other generated
+  // speech but below any approved human recording.
+  vagdhenu: 550,
   sarvam: 500,
   google: 400,
   azure: 300,

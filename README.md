@@ -35,9 +35,12 @@ disabled future Chant Coach and Lesson Circle architecture.
 - Version 1 local progress migrates into a Version 2 schema through a repository
   interface; Sloka and Story progress remain separate while XP and streak are
   shared.
-- Reviewed static audio is preferred over browser speech. No approved canonical
-  human recordings ship yet, so browser SpeechSynthesis remains a clearly
-  labelled fallback.
+- Reviewed static audio is preferred over browser speech. The owner-approved
+  Vāgdhenu chant voice (generated, clearly labelled) covers the slokas listed in
+  `CONTENT_REVIEW.md`. The browser SpeechSynthesis ("computer voice") fallback
+  is switched off (`FEATURE_FLAGS.browserSpeechFallbackEnabled`, owner decision
+  2026-12-24): anything without an approved clip shows a short "audio coming
+  soon" note and stays completable.
 - Chant Coach and Lesson Circle are feature-flagged off. Neither performs
   genuine evaluation nor exposes child community chat.
 
@@ -207,14 +210,20 @@ Version 2 separates three audio systems.
 
 ### Canonical Sanskrit chanting
 
-Production teaching audio must use qualified, approved human recordings.
-Normal, slow-teaching, full-sloka, and future phrase/word assets are represented
-in `public/audio/manifest.json`. The resolver selects only approved assets and
+Approved human recordings remain the goal for teaching audio. Normal,
+slow-teaching, full-sloka, and future phrase/word assets are represented in
+`public/audio/manifest.json`. The resolver selects only approved assets and
 always ranks human audio above generated sources.
 
-No canonical human audio files ship in this foundation. Existing lessons
-therefore use the visibly labelled browser voice fallback and remain completable
-when playback is unavailable.
+On 2026-12-23 the owner approved generated chanting from the Vāgdhenu chant
+voice (Apache-2.0, credited on the Privacy page) for the slokas listed in
+`CONTENT_REVIEW.md`. It is the only generated source allowed as approved
+canonical chant (`scripts/audio/verify.mjs`), it is labelled in the player as a
+generated chant voice, and any approved human recording outranks it. Clips are
+produced by `research/pronunciation-ai/scripts/tune/vg_render.py` and copied in
+by `vg_export_app.py`. With the browser-voice fallback switched off, content
+without an approved clip shows an "audio coming soon" note and remains
+completable.
 
 ### Native-language narration
 

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { FEATURE_FLAGS } from '../config/featureFlags'
 import {
   getPlaybackForLine,
   pauseAllPlayback,
@@ -76,9 +77,16 @@ export function useLinePlayback(audioUrl?: string): UseLinePlaybackResult {
           await service.playText(payload, { rate, language })
         } catch (error) {
           // A missing/broken static asset degrades to the clearly labelled
-          // browser voice; no lesson is allowed to crash or dead-end.
+          // browser voice when that fallback is enabled; otherwise the
+          // controls show a friendly error. No lesson can crash or dead-end.
           const fallback = getPlaybackForLine().service
-          if (!usesUrl || !fallback.isSupported()) throw error
+          if (
+            !usesUrl ||
+            !FEATURE_FLAGS.browserSpeechFallbackEnabled ||
+            !fallback.isSupported()
+          ) {
+            throw error
+          }
           await fallback.playText(text, {
             rate: mode === 'slow' ? 0.6 : 0.85,
             language,

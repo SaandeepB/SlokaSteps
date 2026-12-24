@@ -16,13 +16,14 @@ const line = {
 
 // jsdom has neither speechSynthesis nor MediaRecorder, which is exactly the
 // unsupported-browser environment these behaviors must survive.
-describe('speech synthesis unsupported', () => {
-  it('shows the friendly fallback and still allows continuing', async () => {
+describe('no approved recording for a line', () => {
+  it('never uses the browser voice, shows a coming-soon note and still allows continuing', async () => {
     const user = userEvent.setup()
     const onContinue = vi.fn()
     renderWithProviders(<ListenActivity line={line} onContinue={onContinue} />)
 
-    expect(screen.getByText(en.strings.speechUnavailable)).toBeInTheDocument()
+    expect(screen.getByText(en.strings.chantAudioComingSoon)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /listen/i })).not.toBeInTheDocument()
     const continueButton = screen.getByRole('button', { name: 'Continue' })
     expect(continueButton).toBeEnabled()
     await user.click(continueButton)

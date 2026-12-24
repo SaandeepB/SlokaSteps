@@ -22,6 +22,18 @@ serve approved melodic, instrumental, background, or reward purposes, but the
 resolver excludes them from canonical chanting and slow teaching. Human audio
 always outranks generated audio, regardless of array order or version.
 
+Generated canonical chant is allowed only from the owner-approved Vāgdhenu chant
+voice (`source: 'vagdhenu'`, decision of 2026-12-23 in `CONTENT_REVIEW.md`). It
+ranks above other generated sources and below human recordings, and the player
+labels it as a generated chant voice. `npm run audio:verify` still rejects
+approved canonical chant from any other generated source.
+
+Step 3 (browser SpeechSynthesis) is currently disabled by
+`FEATURE_FLAGS.browserSpeechFallbackEnabled = false` (owner decision,
+2026-12-24). The player then treats missing audio as unavailable and shows an
+"audio coming soon" note; a static file that fails to load shows the playback
+error instead of switching to the browser voice.
+
 The existing lesson controls remain backward compatible with `SlokaLine.audioUrl`.
 If a static file fails, playback attempts the labelled browser fallback and the
 lesson remains usable. Stopping prerecorded playback settles its pending Promise,

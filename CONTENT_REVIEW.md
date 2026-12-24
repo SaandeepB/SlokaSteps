@@ -15,17 +15,66 @@ Legend: ⏳ prototype (needs qualified review) · — not present in V1
 
 | # | Sloka | Sanskrit text | Transliteration | English meaning | Hindi meaning | te/kn/ta/mr meaning | Regional scripts | Audio |
 |---|-------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | Saraswati Namastubhyam | ⏳ | ⏳ | ⏳ | ⏳ | — (falls back to English) | — (fallback notice) | — (speech-synthesis fallback) |
-| 2 | Vakratunda Mahakaya | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — |
-| 3 | Guru Brahma | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — |
-| 4 | Tvameva Mata Cha Pita Tvameva | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — |
-| 5 | Karagre Vasate Lakshmi | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — |
-| 6 | Shubham Karoti Kalyanam | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — |
-| 7 | Lokah Samastah | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — |
-| 8 | Shuklam Baradharam | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — |
-| 9 | Shivashtakam | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — |
-| 10 | Asato Ma Sadgamaya (coming soon) | ⏳ | ⏳ | ⏳ | — | — | — | — |
-| 11 | Sarve Bhavantu Sukhinah (coming soon) | ⏳ | ⏳ | ⏳ | — | — | — | — |
+| 1 | Saraswati Namastubhyam | ⏳ | ⏳ | ⏳ | ⏳ | — (falls back to English) | — (fallback notice) | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
+| 2 | Vakratunda Mahakaya | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
+| 3 | Guru Brahma | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
+| 4 | Tvameva Mata Cha Pita Tvameva | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
+| 5 | Karagre Vasate Lakshmi | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
+| 6 | Shubham Karoti Kalyanam | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
+| 7 | Lokah Samastah | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
+| 8 | Shuklam Baradharam | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
+| 9 | Shivashtakam | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner instruction 2026-12-24) |
+| 10 | Asato Ma Sadgamaya (coming soon) | ⏳ | ⏳ | ⏳ | — | — | — | Vāgdhenu chant (generated, owner instruction 2026-12-24) |
+| 11 | Sarve Bhavantu Sukhinah (coming soon) | ⏳ | ⏳ | ⏳ | — | — | — | Vāgdhenu chant (generated, owner instruction 2026-12-24) |
+
+## Generated chant audio — owner decision, 2026-12-23
+
+The project owner listened to the Vāgdhenu chant voice renders and approved
+them for launch for 8 slokas: Saraswati Namastubhyam, Vakratunda Mahakaya,
+Guru Brahma, Tvameva Mata, Karagre Vasate, Shubham Karoti, Shuklam Baradharam
+and Lokah Samastah. This replaces the earlier rule that approved canonical
+chant must be a human recording, for this one voice only; any approved human
+recording still outranks it.
+
+- Voice: Vāgdhenu (Apache-2.0, Prof. Prathosh, IISc), credited on the Privacy
+  page and in `public/audio/slokas/generated/vagdhenu/CREDITS.md`. Generated,
+  not recorded by a teacher; the player says so.
+- Pace: the owner chose the brisk setting (`--sps-scale 0.72`, about 4.3-4.5
+  syllables a second; Tvameva Mata about 5.3). "Play Slowly" uses the 0.85
+  setting (about 3.6-4.5). Exception: Lokah Samastah was unclear at 0.72, so
+  its normal clip is 0.85 and its slow clip 1.0.
+- Clips: one full-sloka clip and one clip per line, each with a slow version
+  (25 segments, 2.2 MB, AAC).
+- Automatic check only (a Sanskrit speech recogniser comparing each clip with
+  the app text; not a pronunciation score): 0-6% of syllables differed on 23
+  of 25 normal-pace segments, 9% on Tvameva Mata lines 2 and 4 (त्व heard as
+  त/स्व), 12% on Shuklam Baradharam line 1 (क्ला/म्ब). Listen to those three
+  lines when a teacher reviews the audio.
+- No qualified Sanskrit teacher has reviewed these clips yet.
+
+### 2026-12-24 — every sloka on Vāgdhenu, browser voice off
+
+The owner asked that the app use the Vāgdhenu voice everywhere and avoid any
+computer (browser SpeechSynthesis) voice. On that instruction:
+
+- Shivashtakam, Asato Ma and Sarve Bhavantu were added (46 segments in total
+  for 11 slokas, 6.6 MB). The owner has not yet listened to these three
+  individually.
+- Shivashtakam: rendered verse by verse at the brisk 0.72 setting (one long
+  render lost clarity, 43% of syllables differing), best of three seeds per
+  verse; the full clip joins the nine verses with a 0.55 s gap. Recogniser
+  differences 0-8% on 7 verses, 12% on verse 9, 15% on verse 6. Slow version
+  at 0.85.
+- Asato Ma and Sarve Bhavantu: 8-syllable lines rush at 0.72 (first word
+  lost), so normal pace is 0.85-1.0 and "Play Slowly" 1.0-1.3. Lines 0%
+  except the shared "ॐ शान्तिः शान्तिः शान्तिः" line, where the recogniser never
+  writes ॐ. The voice is given the Om and the clip is about 0.2 s longer than
+  without it, so it is probably chanted but short; listen to confirm. Asato
+  Ma's metre is unknown in the app; it was rendered with the anuṣṭubh
+  reference (prose reference was less clear).
+- `FEATURE_FLAGS.browserSpeechFallbackEnabled` is now false: anything without
+  an approved clip shows "Chant audio for this part is coming soon" instead of
+  a browser voice.
 
 ## Notes, normalizations, and known variations
 

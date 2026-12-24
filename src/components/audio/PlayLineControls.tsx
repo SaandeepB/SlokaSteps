@@ -9,11 +9,12 @@ import {
   resolveAudio,
 } from '../../services/audioManifest'
 import type { AudioAssetQuery, AudioLanguage, AudioManifest } from '../../types/audio'
+import { FEATURE_FLAGS } from '../../config/featureFlags'
 
 export interface PlayLineControlsProps {
   /** Text handed to the prototype practice voice. */
   text: string
-  /** Reviewed local audio asset, when one exists (none ship in Version 1). */
+  /** Reviewed local audio asset attached directly to a line (legacy V1 field). */
   audioUrl?: string
   /** Stable manifest lookup. Reviewed assets resolve before browser speech. */
   audioQuery?: Omit<AudioAssetQuery, 'mode' | 'fallbackText'>
@@ -38,6 +39,7 @@ export function PlayLineControls({
   onPlaybackStateChange,
 }: PlayLineControlsProps) {
   const { t } = useTranslation()
+  const speechAllowed = FEATURE_FLAGS.browserSpeechFallbackEnabled
   const [manifest, setManifest] = useState<AudioManifest>(EMPTY_AUDIO_MANIFEST)
   const [manifestLoadState, setManifestLoadState] = useState<
     'not-requested' | 'loading' | 'ready'
@@ -71,9 +73,10 @@ export function PlayLineControls({
             ...audioQuery,
             mode: 'normal',
             fallbackText: text,
+            allowBrowserFallback: speechAllowed,
           })
         : null,
-    [audioQuery, manifest, text],
+    [audioQuery, manifest, speechAllowed, text],
   )
   const reviewedUrl = normalResolution?.kind === 'static' ? normalResolution.url : audioUrl
   const {
@@ -86,8 +89,10 @@ export function PlayLineControls({
     pause,
     resume,
   } = useLinePlayback(reviewedUrl)
-  const isUnavailable =
-    normalResolution?.kind === 'unavailable' && typeof audioUrl !== 'string'
+  const hasNoRecording =
+    typeof audioUrl !== 'string' &&
+    (normalResolution === null ? !speechAllowed : normalResolution.kind === 'unavailable')
+  const isUnavailable = hasNoRecording
 
   useEffect(() => {
     onPlaybackStateChange?.(
@@ -98,7 +103,7 @@ export function PlayLineControls({
   if (!isManifestLoading && (!supported || isUnavailable)) {
     return (
       <p role="status" className="rounded-xl bg-sky-100 p-3 text-ink-700">
-        {t('speechUnavailable')}
+        {isUnavailable && !speechAllowed ? t('chantAudioComingSoon') : t('speechUnavailable')}
       </p>
     )
   }
@@ -106,9 +111,15 @@ export function PlayLineControls({
   const startPlayback = (mode: 'normal' | 'slow') => {
     if (isManifestLoading) return
     const resolution = audioQuery
-      ? resolveAudio(manifest, { ...audioQuery, mode, fallbackText: text })
+      ? resolveAudio(manifest, {
+          ...audioQuery,
+          mode,
+          fallbackText: text,
+          allowBrowserFallback: speechAllowed,
+        })
       : null
     if (resolution?.kind === 'unavailable' && !audioUrl) return
+    if (!resolution && !audioUrl && !speechAllowed) return
 
     setHasPlayed(true)
     if (resolution?.kind === 'static') {
@@ -172,7 +183,11 @@ export function PlayLineControls({
           {t('playbackError')}
         </p>
       )}
-      <p className="text-xs text-ink-500">{t('voiceNote')}</p>
+      <p className="text-xs text-ink-500">
+        {normalResolution?.kind === 'static' && normalResolution.asset.source === 'vagdhenu'
+          ? t('voiceNoteChant')
+          : t('voiceNote')}
+      </p>
     </div>
   )
 }

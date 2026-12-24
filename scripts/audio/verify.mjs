@@ -12,6 +12,7 @@ import {
 const allowedSources = new Set([
   'human',
   'sarvam',
+  'vagdhenu',
   'suno',
   'google',
   'azure',
@@ -29,6 +30,12 @@ const allowedPurposes = new Set([
   'reward-jingle',
 ])
 const allowedLanguages = new Set(['en-IN', 'hi-IN', 'te-IN', 'kn-IN', 'ta-IN', 'mr-IN', 'sa-IN'])
+/**
+ * Generated chant voices the project owner has explicitly approved for
+ * canonical chanting (decision recorded in CONTENT_REVIEW.md, 2026-12-23).
+ * Every other approved canonical chant must still be a human recording.
+ */
+const ownerApprovedChantVoices = new Set(['vagdhenu'])
 const checksumPattern = /^[a-f0-9]{64}$/
 const errors = []
 const warnings = []
@@ -107,7 +114,8 @@ for (const [index, asset] of manifest.assets.entries()) {
   if (
     asset.reviewStatus === 'approved' &&
     asset.purpose === 'canonical-chant' &&
-    asset.source !== 'human'
+    asset.source !== 'human' &&
+    !ownerApprovedChantVoices.has(asset.source)
   ) {
     errors.push(`${label}: approved canonical chanting must be human-recorded`)
   }

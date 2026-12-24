@@ -15,6 +15,12 @@
 export const FEATURE_FLAGS = Object.freeze({
   chantCoachEnabled: true,
   communityEnabled: false,
+  /**
+   * Browser SpeechSynthesis ("computer voice") as a stand-in when no
+   * approved recording exists. Off by owner decision (2026-12-24): a missing
+   * clip shows a short "audio coming soon" note instead of a robotic voice.
+   */
+  browserSpeechFallbackEnabled: false,
 } as const)
 
 /** Staged-release position per docs/CHANT_COACH_VALIDATION_PLAN.md §8. */

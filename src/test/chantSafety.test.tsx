@@ -100,9 +100,12 @@ describe('safety-sensitive feature flags', () => {
   it('compiles Chant Coach in but keeps community features off, frozen', () => {
     // Deliberate 2026-09-18 change: the on-device analyzer shipped, so the
     // build-time flag is on. Child exposure remains double-gated below.
+    // 2026-12-24: the browser "computer voice" fallback is off by owner
+    // decision; only approved recordings play.
     expect(FEATURE_FLAGS).toEqual({
       chantCoachEnabled: true,
       communityEnabled: false,
+      browserSpeechFallbackEnabled: false,
     })
     expect(Object.isFrozen(FEATURE_FLAGS)).toBe(true)
   })

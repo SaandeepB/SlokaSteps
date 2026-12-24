@@ -17,6 +17,8 @@ export const AUDIO_NARRATION_LANGUAGES: AudioNarrationLanguage[] = [
 export type AudioSource =
   | 'human'
   | 'sarvam'
+  /** Vāgdhenu Sanskrit chant voice (Apache-2.0), rendered offline and owner-approved. */
+  | 'vagdhenu'
   | 'suno'
   | 'google'
   | 'azure'
