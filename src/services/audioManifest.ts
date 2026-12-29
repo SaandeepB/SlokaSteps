@@ -1,6 +1,7 @@
 import type {
   AudioAsset,
   AudioAssetQuery,
+  AudioCredit,
   AudioLanguage,
   AudioManifest,
   AudioPurpose,
@@ -109,8 +110,24 @@ function parseAsset(value: unknown, index: number, errors: string[]): AudioAsset
     errors.push(`assets[${index}].version must be a positive integer`)
     return null
   }
+  if (value.credit !== undefined && !isValidCredit(value.credit)) {
+    errors.push(`assets[${index}].credit must name a performer, licence and https source`)
+    return null
+  }
 
   return value as unknown as AudioAsset
+}
+
+function isValidCredit(value: unknown): value is AudioCredit {
+  return (
+    isRecord(value) &&
+    typeof value.performer === 'string' &&
+    value.performer.trim() !== '' &&
+    typeof value.license === 'string' &&
+    value.license.trim() !== '' &&
+    typeof value.sourceUrl === 'string' &&
+    value.sourceUrl.startsWith('https://')
+  )
 }
 
 export interface AudioManifestValidation {
@@ -195,26 +212,64 @@ function isEligibleStaticAsset(asset: AudioAsset, query: AudioAssetQuery): boole
  * Resolves reviewed static audio first. Human recordings outrank every
  * generated source; browser speech is returned only as an explicit fallback.
  */
-export function resolveAudio(
-  manifest: AudioManifest,
-  query: AudioAssetQuery,
-  basePath = APP_BASE_PATH,
-): ResolvedAudio {
-  const selected = manifest.assets
+/** Eligible static assets, best first (source priority, then newest version). */
+function rankedStaticAssets(manifest: AudioManifest, query: AudioAssetQuery): AudioAsset[] {
+  return manifest.assets
     .filter((asset) => isEligibleStaticAsset(asset, query))
     .sort(
       (left, right) =>
         sourcePriority[right.source] - sourcePriority[left.source] ||
         right.version - left.version,
-    )[0]
+    )
+}
+
+/**
+ * Distinct human reciters with an approved recording for this segment, in
+ * manifest order. Two or more means the learner can choose a voice.
+ */
+export function listHumanVoices(manifest: AudioManifest, query: AudioAssetQuery): string[] {
+  const voices: string[] = []
+  for (const asset of manifest.assets) {
+    if (
+      asset.source === 'human' &&
+      asset.voiceId &&
+      isEligibleStaticAsset(asset, query) &&
+      !voices.includes(asset.voiceId)
+    ) {
+      voices.push(asset.voiceId)
+    }
+  }
+  return voices
+}
+
+/**
+ * A recording with no slow file is slowed by the player. A real voice
+ * stretched to 0.65 sounds artificial, so human recordings slow more gently.
+ */
+const HUMAN_SLOW_RATE = 0.8
+const GENERATED_SLOW_RATE = 0.65
+
+export function resolveAudio(
+  manifest: AudioManifest,
+  query: AudioAssetQuery,
+  basePath = APP_BASE_PATH,
+): ResolvedAudio {
+  const ranked = rankedStaticAssets(manifest, query)
+  const preferred = query.preferredVoiceId
+    ? ranked.find(
+        (asset) => asset.source === 'human' && asset.voiceId === query.preferredVoiceId,
+      )
+    : undefined
+  const selected = preferred ?? ranked[0]
 
   if (selected) {
     const slowUrl = query.mode === 'slow' ? selected.slowUrl : undefined
+    const slowRate = selected.source === 'human' ? HUMAN_SLOW_RATE : GENERATED_SLOW_RATE
     return {
       kind: 'static',
       asset: selected,
       url: publicAssetUrl(slowUrl ?? selected.url, basePath),
-      playbackRate: query.mode === 'slow' && !slowUrl ? 0.65 : 1,
+      playbackRate: query.mode === 'slow' && !slowUrl ? slowRate : 1,
     }
   }
 

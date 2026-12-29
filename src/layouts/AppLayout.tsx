@@ -150,10 +150,9 @@ export function AppLayout() {
         )}
 
         {!isImmersive && (
-          <footer className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-cream-200 pt-4 text-sm text-ink-500">
-            <span>{t('prototypeNote')}</span>
+          <footer className="mt-10 flex flex-wrap items-center justify-center gap-2 pt-4 text-sm text-ink-500">
             <Link to={routes.privacy} className="font-medium text-teal-700 underline">
-              {t('privacyTitle')}
+              {t('privacyAndCredits')}
             </Link>
           </footer>
         )}

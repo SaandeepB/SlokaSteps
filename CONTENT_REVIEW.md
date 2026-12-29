@@ -15,17 +15,17 @@ Legend: ⏳ prototype (needs qualified review) · — not present in V1
 
 | # | Sloka | Sanskrit text | Transliteration | English meaning | Hindi meaning | te/kn/ta/mr meaning | Regional scripts | Audio |
 |---|-------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | Saraswati Namastubhyam | ⏳ | ⏳ | ⏳ | ⏳ | — (falls back to English) | — (fallback notice) | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
-| 2 | Vakratunda Mahakaya | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
-| 3 | Guru Brahma | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
-| 4 | Tvameva Mata Cha Pita Tvameva | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
+| 1 | Saraswati Namastubhyam | ⏳ | ⏳ | ⏳ | ⏳ | — (falls back to English) | — (fallback notice) | Human recording, Acharya Kota Mahesh (PDM), owner-approved 2026-12-29 |
+| 2 | Vakratunda Mahakaya | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Human recording, dharmaclass.blogspot.com (public domain), owner-approved 2026-12-29 |
+| 3 | Guru Brahma | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Human recordings, Acharya Kota Mahesh (PDM) and Swami Atmananda (CC0), with "Another voice"; owner-approved 2026-12-29 |
+| 4 | Tvameva Mata Cha Pita Tvameva | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Human recording, Swami Atmananda (CC0), owner-approved 2026-12-29 |
 | 5 | Karagre Vasate Lakshmi | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
-| 6 | Shubham Karoti Kalyanam | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
-| 7 | Lokah Samastah | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
-| 8 | Shuklam Baradharam | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner-approved 2026-12-23) |
+| 6 | Shubham Karoti Kalyanam | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Human recording, Acharya Kota Mahesh (PDM), owner-approved 2026-12-29; reciter sings "धनसम्पदः" |
+| 7 | Lokah Samastah | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Human recording, Acharya Kota Mahesh (PDM), owner-approved 2026-12-29 |
+| 8 | Shuklam Baradharam | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Human recording, Acharya Kota Mahesh (PDM), owner-approved 2026-12-29 |
 | 9 | Shivashtakam | ⏳ | ⏳ | ⏳ | ⏳ | — | — | Vāgdhenu chant (generated, owner instruction 2026-12-24) |
-| 10 | Asato Ma Sadgamaya (coming soon) | ⏳ | ⏳ | ⏳ | — | — | — | Vāgdhenu chant (generated, owner instruction 2026-12-24) |
-| 11 | Sarve Bhavantu Sukhinah (coming soon) | ⏳ | ⏳ | ⏳ | — | — | — | Vāgdhenu chant (generated, owner instruction 2026-12-24) |
+| 10 | Asato Ma Sadgamaya (coming soon) | ⏳ | ⏳ | ⏳ | — | — | — | Human recording, Acharya Kota Mahesh (PDM), owner-approved 2026-12-29 |
+| 11 | Sarve Bhavantu Sukhinah (coming soon) | ⏳ | ⏳ | ⏳ | — | — | — | Human recording, Acharya Kota Mahesh (PDM), owner-approved 2026-12-29; closing ॐ शान्तिः line reused from his Asato Ma |
 
 ## Generated chant audio — owner decision, 2026-12-23
 
@@ -75,6 +75,41 @@ computer (browser SpeechSynthesis) voice. On that instruction:
 - `FEATURE_FLAGS.browserSpeechFallbackEnabled` is now false: anything without
   an approved clip shows "Chant audio for this part is coming soon" instead of
   a browser voice.
+
+## Human recordings — owner decision, 2026-12-29
+
+The owner listened to freely licensed recordings by real reciters and asked to use "whichever can be
+commercialised". Only sources whose terms allow cutting and commercial use were taken: a Public Domain
+Mark, CC0, or a public-domain dedication. The Meena Tapaswi (CC BY-NC) and Usharani Sanka
+(CC BY-NC-ND) recordings were left out.
+
+- **Sources:** listed in `public/audio/slokas/human/CREDITS.md` and on the Privacy page.
+  - Acharya Kota Mahesh: "Slokas for children", archive.org.
+  - Swami Atmananda: Guru Stotram, Wikimedia Commons.
+  - dharmaclass: Vakratunda, archive.org.
+- **How the clips were made:** each one is an excerpt that is trimmed, faded and level-matched only
+  (`research/pronunciation-ai/scripts/tune/hr_segment.py`).
+  - The local speech recogniser was used only to find where each line sits.
+  - Every clip was then transcribed on its own and compared with the app text (`hr_verify.py`).
+  - Line clips came out at 0–38% akshara error. The high values are mostly recogniser misses in
+    music-backed tracks, for example "सद्गमय" and "ॐ"; spot-check by ear.
+- **App behaviour:**
+  - Human recordings outrank Vāgdhenu.
+  - The Listen controls name the reciter.
+  - Guru Brahma offers "Another voice".
+  - Slow mode plays human clips at 0.8× because there is no separate slow recording.
+- **Not covered:**
+  - Karagre Vasate stays on Vāgdhenu. Kota Mahesh sings "करमूले स्थिता गौरी" where the app has
+    "करमूले तु गोविन्दः", so only his line 1 matched, and the app does not mix voices within one
+    lesson.
+  - Shivashtakam stays on Vāgdhenu because no freely licensed recording was found.
+- **Variants kept as performed:**
+  - Kota Mahesh: "धनसम्पदः" in Shubham Karoti.
+  - Swami Atmananda: possibly "परब्रह्म" in Guru Brahma.
+- **Reused line:** Sarve Bhavantu's closing line is Kota Mahesh's "ॐ शान्तिः" from Asato Ma, which
+  has the same text, because his track moves straight on.
+- **Teaching voices:** these are real reciters' recordings. They are not a review of the text, and
+  the sloka text remains prototype content.
 
 ## Notes, normalizations, and known variations
 

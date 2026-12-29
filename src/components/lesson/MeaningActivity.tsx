@@ -1,4 +1,5 @@
 import { Button } from '../common/Button'
+import { LessonFooter } from './LessonParts'
 import { Mitra } from '../common/Mitra'
 import { PlayLineControls } from '../audio/PlayLineControls'
 import { useTranslation } from '../../hooks/useTranslation'
@@ -56,9 +57,11 @@ export function MeaningActivity({
           }}
         />
       )}
-      <Button size="lg" onClick={onContinue} className="self-start">
-        {t('continueAction')}
-      </Button>
+      <LessonFooter>
+        <Button size="lg" onClick={onContinue}>
+          {t('continueAction')}
+        </Button>
+      </LessonFooter>
     </div>
   )
 }

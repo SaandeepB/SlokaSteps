@@ -44,6 +44,20 @@ export interface AudioProviderMetadata {
 }
 
 /**
+ * Who performed a human recording and the terms it is used under. Required
+ * for recordings that come from outside the project (public-domain or CC0
+ * archives), so the app can name the reciter next to the audio.
+ */
+export interface AudioCredit {
+  performer: string
+  license: string
+  sourceUrl: string
+  /** Which part of the source file this clip was cut from. */
+  excerpt?: string
+  approvedOn?: string
+}
+
+/**
  * One immutable, reviewable static asset. Generated files remain excluded
  * from learner playback until an editor changes `reviewStatus` to approved.
  */
@@ -65,6 +79,7 @@ export interface AudioAsset {
   version: number
   reviewStatus: AudioReviewStatus
   providerMetadata?: AudioProviderMetadata
+  credit?: AudioCredit
 }
 
 export interface AudioManifest {
@@ -81,6 +96,11 @@ export interface AudioAssetQuery {
   mode?: 'normal' | 'slow'
   fallbackText?: string
   allowBrowserFallback?: boolean
+  /**
+   * Picks this human reciter when several approved human recordings exist
+   * for the segment. Ignored when that voice has no recording here.
+   */
+  preferredVoiceId?: string
 }
 
 export type ResolvedAudio =

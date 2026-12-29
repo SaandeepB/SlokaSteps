@@ -24,6 +24,8 @@ export interface RecorderPanelProps {
    * problem — either way the lesson can continue.
    */
   onAttempted: () => void
+  /** Called each time a recording is actually captured (not on mic problems). */
+  onRecorded?: () => void
 }
 
 /**
@@ -39,6 +41,7 @@ export function RecorderPanel({
   expectedDevanagari,
   slokaId,
   onAttempted,
+  onRecorded,
 }: RecorderPanelProps) {
   const { t } = useTranslation()
   const { state } = useAppState()
@@ -70,6 +73,7 @@ export function RecorderPanel({
     if (recorder.status === 'recorded' || recorder.status === 'error') {
       notifyAttempted()
     }
+    if (recorder.status === 'recorded') onRecorded?.()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recorder.status])
 
@@ -137,21 +141,21 @@ export function RecorderPanel({
 
   return (
     <div className="flex flex-col gap-3">
-      {recorder.status === 'idle' && (
-        <>
-          <p className="text-ink-700">{t('recordingHint')}</p>
-          <Button size="lg" onClick={recorder.start} className="self-start">
-            <Mic size={22} aria-hidden="true" />
-            {t('record')}
-          </Button>
-        </>
-      )}
-
-      {recorder.status === 'requesting' && (
-        <Button size="lg" disabled className="self-start">
-          <Mic size={22} aria-hidden="true" />
-          {t('record')}
-        </Button>
+      {(recorder.status === 'idle' || recorder.status === 'requesting') && (
+        <div className="flex flex-col items-center gap-2 text-center">
+          <button
+            type="button"
+            onClick={recorder.start}
+            disabled={recorder.status === 'requesting'}
+            className="group flex flex-col items-center gap-2 disabled:opacity-50"
+          >
+            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-lotus-600 text-white shadow-[0_5px_0_0_var(--color-lotus-700)] transition-transform group-hover:bg-lotus-500 group-active:translate-y-1 group-active:shadow-[0_1px_0_0_var(--color-lotus-700)]">
+              <Mic size={36} aria-hidden="true" />
+            </span>
+            <span className="text-base font-bold text-lotus-700">{t('record')}</span>
+          </button>
+          <p className="text-sm text-ink-700">{t('recordingHint')}</p>
+        </div>
       )}
 
       {recorder.status === 'recording' && (

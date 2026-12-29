@@ -122,6 +122,24 @@ for (const [index, asset] of manifest.assets.entries()) {
   if (asset.source === 'human' && asset.url.includes('/generated/')) {
     errors.push(`${label}: human audio cannot live in a generated directory`)
   }
+  // Recordings from outside the project must say who performed them and
+  // under which terms; the app shows the performer next to the audio.
+  if (asset.source === 'human' && asset.url.startsWith('/audio/slokas/human/')) {
+    const credit = asset.credit
+    if (
+      !credit ||
+      typeof credit.performer !== 'string' ||
+      !credit.performer.trim() ||
+      typeof credit.license !== 'string' ||
+      !credit.license.trim() ||
+      typeof credit.sourceUrl !== 'string' ||
+      !credit.sourceUrl.startsWith('https://')
+    ) {
+      errors.push(`${label}: external human recordings need credit.performer, credit.license and an https credit.sourceUrl`)
+    } else if (/\b(NC|ND)\b|non-?commercial|no-?deriv/i.test(credit.license)) {
+      errors.push(`${label}: licence "${credit.license}" does not allow cutting or commercial use`)
+    }
+  }
   if (
     !['human', 'browser-fallback'].includes(asset.source) &&
     (!asset.providerMetadata || !asset.inputChecksum)

@@ -142,46 +142,54 @@ export function ActivityPage() {
     sloka.meanings['en-IN']
 
   return (
-    <div className="flex min-h-screen flex-col gap-6 py-4">
-      <header className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-2">
+    <div className="flex min-h-screen flex-col gap-5 pb-48">
+      <header className="sticky top-0 z-20 -mx-4 flex flex-col gap-1 bg-cream-50/95 px-4 pt-3 pb-2 backdrop-blur sm:-mx-6 sm:px-6">
+        <div className="flex items-center gap-2">
           {index > 0 ? (
             <button
               type="button"
               onClick={goBack}
               aria-label={t('back')}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-2xl text-ink-700 hover:bg-cream-100"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-ink-500 hover:bg-cream-100"
             >
-              <ChevronLeft size={24} aria-hidden="true" />
+              <ChevronLeft size={26} aria-hidden="true" />
             </button>
           ) : (
-            <span className="h-11 w-11" aria-hidden="true" />
+            <span className="h-11 w-11 shrink-0" aria-hidden="true" />
           )}
-          <h1
-            ref={headingRef}
-            tabIndex={-1}
-            className="min-w-0 flex-1 truncate text-center text-lg font-bold text-ink-900 outline-none"
-          >
-            {sloka.title}
-          </h1>
+          <ProgressBar
+            value={index + 1}
+            max={totalSteps}
+            label={t('lessonProgress')}
+            tone="lesson"
+            className="flex-1"
+          />
           <button
             type="button"
             onClick={() => setConfirmExit(true)}
             aria-label={t('exitLesson')}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl text-ink-700 hover:bg-cream-100"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-ink-500 hover:bg-cream-100"
           >
-            <X size={24} aria-hidden="true" />
+            <X size={26} aria-hidden="true" />
           </button>
         </div>
-        <ProgressBar value={index + 1} max={totalSteps} label={t('lessonProgress')} />
-        <p className="text-center text-sm font-medium text-ink-500">
-          {t('stepOf', { current: index + 1, total: totalSteps })}
-        </p>
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="truncate text-center text-sm font-bold text-ink-500 outline-none"
+        >
+          {sloka.title}
+          <span className="sr-only">
+            {' '}
+            · {t('stepOf', { current: index + 1, total: totalSteps })}
+          </span>
+        </h1>
       </header>
 
       <section
         aria-label={t('stepOf', { current: index + 1, total: totalSteps })}
-        className="rounded-3xl border border-cream-200 bg-white p-5 shadow-soft sm:p-8"
+        key={activity.id}
+        className="animate-fade-in"
       >
         {activity.type === 'introduction' && (
           <IntroductionActivity

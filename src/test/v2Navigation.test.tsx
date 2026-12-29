@@ -34,7 +34,7 @@ describe('V2 learning navigation', () => {
     expect(screen.getByRole('heading', { name: 'Mahabharata' })).toBeInTheDocument()
   })
 
-  it('labels prototype content once on the path and per node for assistive tech', () => {
+  it('keeps review notes off the path but announces status per node for assistive tech', () => {
     renderWithProviders(
       <Routes>
         <Route path="/slokas" element={<PathPage />} />
@@ -42,10 +42,11 @@ describe('V2 learning navigation', () => {
       { route: '/slokas', state: makeStateWithProfile() },
     )
 
-    // One gentle visible note instead of a status chip on every card.
+    // The child-facing path carries no review notes; grown-ups find them in
+    // the Parent Area ("About this early version").
     expect(
-      screen.getByText(/These lessons are an early version/),
-    ).toBeInTheDocument()
+      screen.queryByText(/These lessons are an early version/),
+    ).not.toBeInTheDocument()
     expect(screen.queryAllByText('Editorial review')).toHaveLength(0)
     // The status is still announced with every node's accessible name:
     // 7 original interactive lessons + Shuklam Baradharam + Shivashtakam.

@@ -35,9 +35,11 @@ disabled future Chant Coach and Lesson Circle architecture.
 - Version 1 local progress migrates into a Version 2 schema through a repository
   interface; Sloka and Story progress remain separate while XP and streak are
   shared.
-- Reviewed static audio is preferred over browser speech. The owner-approved
-  Vāgdhenu chant voice (generated, clearly labelled) covers the slokas listed in
-  `CONTENT_REVIEW.md`. The browser SpeechSynthesis ("computer voice") fallback
+- Reviewed static audio is preferred over browser speech. Recordings by real
+  reciters cover most slokas. They come from public-domain or CC0 sources, are
+  credited in the player and on the Privacy page, and were approved by the owner
+  on 2026-12-29. The owner-approved Vāgdhenu chant voice (generated, clearly
+  labelled) covers the rest, as listed in `CONTENT_REVIEW.md`. The browser SpeechSynthesis ("computer voice") fallback
   is switched off (`FEATURE_FLAGS.browserSpeechFallbackEnabled`, owner decision
   2026-12-24): anything without an approved clip shows a short "audio coming
   soon" note and stays completable.

@@ -22,6 +22,14 @@ serve approved melodic, instrumental, background, or reward purposes, but the
 resolver excludes them from canonical chanting and slow teaching. Human audio
 always outranks generated audio, regardless of array order or version.
 
+Human recordings from outside the project live under `public/audio/slokas/human/<reciter>/`. They
+carry a `credit` (performer, licence, https source, excerpt). The player shows "Chanted by
+<performer>", and `npm run audio:verify` rejects a missing credit or an NC/ND licence. They come from
+public-domain-marked or CC0 recordings (owner decision of 2026-12-29). When a segment has several
+approved human reciters, the player offers "Another voice". The choice lasts for the current visit
+only and is never stored (`src/services/voicePreference.ts`). A human clip with no `slowUrl` plays at
+0.8× in slow mode; generated clips play at 0.65×.
+
 Generated canonical chant is allowed only from the owner-approved Vāgdhenu chant
 voice (`source: 'vagdhenu'`, decision of 2026-12-23 in `CONTENT_REVIEW.md`). It
 ranks above other generated sources and below human recordings, and the player

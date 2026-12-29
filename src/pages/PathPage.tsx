@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Check, Flame, Info, Lock, Play, Sparkles, Star } from 'lucide-react'
+import { Check, Flame, Lock, Play, Sparkles, Star } from 'lucide-react'
 import { SLOKAS } from '../content/slokas'
 import { useAppState } from '../hooks/useAppState'
 import { useTranslation } from '../hooks/useTranslation'
@@ -10,7 +10,6 @@ import {
   getLessonAvailability,
 } from '../utils/progression'
 import type { LessonAvailability } from '../utils/progression'
-import { BadgeMedal } from '../components/common/BadgeMedal'
 import { StarDisplay } from '../components/common/StarDisplay'
 import { ProgressBar } from '../components/common/ProgressBar'
 import { routes } from '../routes/paths'
@@ -95,27 +94,19 @@ export function PathPage() {
         }}
       />
 
-      {SLOKAS.some((sloka) => sloka.contentStatus !== 'approved') && (
-        <p className="flex items-start gap-2 rounded-2xl bg-cream-100 px-4 py-3 text-sm text-ink-700">
-          <Info size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-teal-700" />
-          {t('pathReviewNote')}
-        </p>
-      )}
-
-      <ol className="flex flex-col gap-4">
+      <ol className="flex flex-col items-center gap-3 overflow-x-clip py-2">
         {SLOKAS.map((sloka, index) => (
-          <PathNode
-            key={sloka.id}
-            sloka={sloka}
-            offsetRight={index % 2 === 1}
-          />
+          <PathNode key={sloka.id} sloka={sloka} offset={PATH_OFFSETS[index % PATH_OFFSETS.length]} />
         ))}
       </ol>
     </div>
   )
 }
 
-function PathNode({ sloka, offsetRight }: { sloka: Sloka; offsetRight: boolean }) {
+/** Horizontal offsets (px) that make the lessons wind like a trail. */
+const PATH_OFFSETS = [0, 40, 64, 40, 0, -40, -64, -40]
+
+function PathNode({ sloka, offset }: { sloka: Sloka; offset: number }) {
   const { state } = useAppState()
   const { t } = useTranslation()
 
@@ -129,68 +120,73 @@ function PathNode({ sloka, offsetRight }: { sloka: Sloka; offsetRight: boolean }
   )}`
 
   const stateIcon = {
-    locked: <Lock size={22} aria-hidden="true" className="text-ink-500" />,
-    available: <Play size={22} aria-hidden="true" className="text-white" fill="currentColor" />,
-    'in-progress': <Play size={22} aria-hidden="true" className="text-saffron-600" />,
-    completed: <Check size={22} aria-hidden="true" className="text-leaf-700" />,
-    'coming-soon': <Star size={22} aria-hidden="true" className="text-lavender-500" />,
+    locked: <Lock size={30} aria-hidden="true" />,
+    available: <Play size={34} aria-hidden="true" fill="currentColor" />,
+    'in-progress': <Play size={34} aria-hidden="true" fill="currentColor" />,
+    completed: <Check size={36} aria-hidden="true" strokeWidth={3} />,
+    'coming-soon': <Star size={30} aria-hidden="true" />,
+  }[availability]
+
+  // A round, tactile stop on the trail: colour AND icon AND label say its state.
+  const stopClasses = {
+    available:
+      'bg-teal-600 text-white shadow-[0_6px_0_0_var(--color-teal-800)] ring-8 ring-teal-100 group-hover:bg-teal-500',
+    'in-progress':
+      'bg-saffron-400 text-ink-900 shadow-[0_6px_0_0_var(--color-saffron-600)] ring-8 ring-saffron-100 group-hover:bg-saffron-300',
+    completed: 'bg-leaf-500 text-white shadow-[0_6px_0_0_var(--color-leaf-600)] group-hover:bg-leaf-600',
+    locked: 'bg-cream-200 text-ink-500 shadow-[0_6px_0_0_var(--color-cream-300)]',
+    'coming-soon':
+      'border-2 border-dashed border-lavender-300 bg-lavender-100 text-lavender-700 shadow-[0_6px_0_0_var(--color-lavender-300)]',
   }[availability]
 
   const body = (
-    <div
-      className={`flex items-center gap-4 rounded-3xl border-2 bg-white p-4 shadow-soft transition-colors ${
-        availability === 'completed'
-          ? 'border-leaf-500/50'
-          : availability === 'in-progress'
-            ? 'border-saffron-400'
-            : availability === 'locked'
-              ? 'border-cream-200 opacity-70'
-              : availability === 'coming-soon'
-                ? 'border-lavender-300 border-dashed'
-                : 'border-teal-500 ring-4 ring-teal-100 hover:border-teal-600'
-      }`}
-    >
+    <div className="group flex flex-col items-center gap-2 text-center">
+      {(availability === 'available' || availability === 'in-progress') && (
+        <span
+          aria-hidden="true"
+          className="relative mb-1 animate-gentle-float rounded-2xl border-2 border-cream-200 bg-white px-3 py-1 text-sm font-extrabold text-teal-700 shadow-soft"
+        >
+          {availability === 'available' ? t('start') : t('percentComplete', { percent })}
+        </span>
+      )}
       <span
-        className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 ${
-          availability === 'available'
-            ? 'border-teal-600 bg-teal-600 shadow-soft'
-            : 'border-cream-200 bg-cream-50'
-        }`}
+        className={`flex h-20 w-20 items-center justify-center rounded-full transition-colors group-active:translate-y-1 ${stopClasses}`}
       >
         {stateIcon}
       </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="text-sm font-medium text-ink-500">
+      <span className="flex max-w-48 flex-col">
+        <span className="text-xs font-bold text-ink-500">
           {t('lessonNumber', { n: sloka.order })} · {sloka.theme}
         </span>
-        <span className="text-lg font-bold text-ink-900">{sloka.title}</span>
-        <span className="text-sm text-ink-700">
-          {stateLabel}
-          {availability === 'in-progress' && ` · ${t('percentComplete', { percent })}`}
+        <span
+          className={`text-lg font-extrabold leading-tight ${
+            availability === 'locked' ? 'text-ink-500' : 'text-ink-900'
+          }`}
+        >
+          {sloka.title}
         </span>
-        {(progress?.bestStars ?? 0) > 0 && (
-          <StarDisplay stars={progress?.bestStars ?? 0} size={18} />
+        {availability === 'coming-soon' && (
+          <span className="text-sm font-semibold text-lavender-700">{stateLabel}</span>
         )}
       </span>
-      <BadgeMedal
-        badge={sloka.badge}
-        earned={state.progress.badges.some((badge) => badge.id === sloka.badge.id)}
-      />
+      {(progress?.bestStars ?? 0) > 0 && (
+        <StarDisplay stars={progress?.bestStars ?? 0} size={18} />
+      )}
     </div>
   )
 
   return (
-    <li className={`w-full sm:w-[88%] ${offsetRight ? 'sm:self-end' : 'sm:self-start'}`}>
+    <li style={{ transform: `translateX(${offset}px)` }}>
       {clickable ? (
         <Link
           to={routes.lesson(sloka.id)}
           aria-label={accessibleLabel}
-          className="block rounded-3xl"
+          className="block rounded-3xl p-2"
         >
           {body}
         </Link>
       ) : (
-        <div aria-label={accessibleLabel} role="img">
+        <div aria-label={accessibleLabel} role="img" className="p-2">
           {body}
         </div>
       )}

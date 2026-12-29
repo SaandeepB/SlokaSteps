@@ -86,6 +86,10 @@ export const en = {
 
     // Feedback
     correctFeedback: "That's right! Well done!",
+    feedbackCorrectTitle: 'Shabash!',
+    feedbackTryAgainTitle: 'Almost there!',
+    feedbackListened: 'Lovely listening. Ready for the next step?',
+    feedbackChanted: 'Beautiful chanting!',
     incorrectFeedback: 'Not quite. Take a breath and try again!',
     feedbackGreatEffort: 'Great effort!',
     feedbackNiceChanting: 'Nice chanting!',
@@ -302,7 +306,7 @@ export const en = {
     scriptRoman: 'Roman transliteration',
     scriptRegionalAndRoman: 'Regional script and transliteration',
     calmModeLabel: 'Calm mode',
-    calmModeHelp: 'Uses fewer distractions, softer effects, and no confetti.',
+    calmModeHelp: 'Uses fewer distractions, no sound effects, and no confetti.',
     microphoneLabel: 'Allow microphone practice',
     cloudEvaluationLabel: 'Allow future cloud chant evaluation',
     retainRecordingsLabel: 'Retain practice recordings',
@@ -370,6 +374,8 @@ export const en = {
     bookmarksSavedCount: '{count} saved on this device',
 
     // Content review status (prototype content)
+    aboutEarlyVersionTitle: 'About this early version',
+    privacyAndCredits: 'Privacy & credits',
     pathReviewNote:
       'These lessons are an early version. The Sanskrit text and meanings are still being reviewed.',
     lessonReviewNote:
@@ -390,10 +396,14 @@ export const en = {
 
     // Generated chant voice and credits
     voiceNoteChant:
-      'Chanted by Vāgdhenu, a generated Sanskrit chant voice — not a Sanskrit teacher.',
+      'Chanted by Vāgdhenu (a generated voice).',
+    voiceNoteHuman: 'Chanted by {name}.',
+    anotherVoice: 'Another voice',
     creditsHeading: 'Credits',
+    creditsHumanVoices:
+      'Sloka recordings by real reciters, used with thanks: Acharya Kota Mahesh of Vedavaani Satsang ("Slokas for children", archive.org, Public Domain Mark), Swami Atmananda (Guru Stotram, Wikimedia Commons, CC0) and dharmaclass.blogspot.com (Vakratunda, archive.org, public domain). Each clip is a short excerpt of the original recording, trimmed and level-matched only.',
     creditsChantVoice:
-      'Sloka chanting: generated with Vāgdhenu, a Sanskrit chant voice by Prof. Prathosh, Indian Institute of Science, Bengaluru (Apache-2.0, github.com/prathoshap/vagdhenu), built on AI4Bharat IndicF5 and NVIDIA BigVGAN. The recordings were made on our own computer and checked by the Sloka Steps team. They are not a recording of a Sanskrit teacher.',
+      'Where no human recording is available yet, chanting is generated with Vāgdhenu, a Sanskrit chant voice by Prof. Prathosh, Indian Institute of Science, Bengaluru (Apache-2.0, github.com/prathoshap/vagdhenu), built on AI4Bharat IndicF5 and NVIDIA BigVGAN. The recordings were made on our own computer and checked by the Sloka Steps team. They are not a recording of a Sanskrit teacher.',
   },
 } as const
 

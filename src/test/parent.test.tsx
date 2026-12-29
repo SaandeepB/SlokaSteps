@@ -58,6 +58,9 @@ describe('parent gate', () => {
       await screen.findByRole('heading', { name: 'Parent Dashboard' }),
     ).toBeInTheDocument()
     expect(screen.getByText('Anu')).toBeInTheDocument()
+    // The early-version and review notes live here, not on the child's screens.
+    expect(screen.getByRole('heading', { name: 'About this early version' })).toBeInTheDocument()
+    expect(screen.getByText(/These lessons are an early version/)).toBeInTheDocument()
   })
 
   it('keeps privacy and community controls behind a fresh parent check', async () => {

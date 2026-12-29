@@ -220,6 +220,9 @@ export function ParentDashboard() {
       </Card>
 
       <Card className="flex flex-col gap-3">
+        <h2 className="text-lg font-bold text-ink-900">{t('aboutEarlyVersionTitle')}</h2>
+        <p className="text-sm text-ink-700">{t('prototypeNote')}</p>
+        <p className="text-sm text-ink-700">{t('pathReviewNote')}</p>
         <p className="rounded-xl bg-lavender-100 p-3 text-sm text-ink-700">
           {t('translationNotice')}
         </p>

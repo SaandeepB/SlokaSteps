@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Loader2, Mic, RefreshCw, Square, Star } from 'lucide-react'
 import { Button } from '../common/Button'
+import { LessonFooter, MitraSays } from './LessonParts'
+import { useSoundEffects } from '../../hooks/useSoundEffects'
 import { SlokaTextBlock } from '../common/SlokaTextBlock'
 import { PlayLineControls } from '../audio/PlayLineControls'
 import { useRecorder } from '../../hooks/useRecorder'
@@ -45,6 +47,7 @@ export function FullChantActivity({
 }: FullChantActivityProps) {
   const { t } = useTranslation()
   const { state } = useAppState()
+  const sfx = useSoundEffects()
   const recorder = useRecorder()
   const { reference, loading, saveFromBlob, clear } = useChantReference(slokaId)
   const [grading, setGrading] = useState(false)
@@ -94,6 +97,7 @@ export function FullChantActivity({
         if (ok) {
           setBaselineSaved(true)
           setEarnedStars(undefined)
+          sfx('correct')
         } else {
           setSaveFailed(true)
         }
@@ -107,6 +111,7 @@ export function FullChantActivity({
         if (!mountedRef.current || current !== token.current) return
         setGrading(false)
         setOutcome(result)
+        sfx(result.status === 'graded' && result.result.passed ? 'complete' : 'tryAgain')
         setEarnedStars(
           result.status === 'graded' && result.result.passed
             ? starsForGrade(result.result)
@@ -146,11 +151,13 @@ export function FullChantActivity({
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="text-2xl font-bold text-teal-700">{t('chantTestTitle')}</h2>
+      <h2 className="text-center text-3xl font-extrabold text-teal-700">{t('chantTestTitle')}</h2>
 
-      <div className="flex flex-col gap-2">
-        <p className="text-ink-700">{t('chantTestListenFirst')}</p>
-        <SlokaTextBlock lines={lines} />
+      <div className="flex flex-col gap-4">
+        <MitraSays>{t('chantTestListenFirst')}</MitraSays>
+        <div className="rounded-3xl bg-white p-5 text-center shadow-soft">
+          <SlokaTextBlock lines={lines} />
+        </div>
         <PlayLineControls
           text={fullText}
           playLabelKey="listenFull"
@@ -319,14 +326,19 @@ export function FullChantActivity({
         </div>
       )}
 
-      <div className="flex flex-col gap-2">
-        <Button size="lg" onClick={finish} disabled={!canFinish} className="self-start">
+      {micWorkable && !canFinish && (
+        <p className="text-center text-sm font-semibold text-ink-500">{t('chantTestFinishGated')}</p>
+      )}
+      <LessonFooter>
+        <Button
+          size="lg"
+          variant={passed || baselineSaved ? 'success' : 'primary'}
+          onClick={finish}
+          disabled={!canFinish}
+        >
           {t('finishLesson')}
         </Button>
-        {micWorkable && !canFinish && (
-          <p className="text-sm font-semibold text-ink-500">{t('chantTestFinishGated')}</p>
-        )}
-      </div>
+      </LessonFooter>
     </div>
   )
 }

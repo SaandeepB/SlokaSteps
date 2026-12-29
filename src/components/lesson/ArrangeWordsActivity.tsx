@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Button } from '../common/Button'
+import { LessonFooter, MitraSays } from './LessonParts'
 import { useTranslation } from '../../hooks/useTranslation'
+import { useSoundEffects } from '../../hooks/useSoundEffects'
 import { shuffleAvoidingOriginal } from '../../utils/shuffle'
 
 export interface ArrangeWordsActivityProps {
@@ -27,6 +29,7 @@ export function ArrangeWordsActivity({
   onIncorrectAttempt,
 }: ArrangeWordsActivityProps) {
   const { t } = useTranslation()
+  const sfx = useSoundEffects()
   const [bank] = useState<Chip[]>(() =>
     shuffleAvoidingOriginal(words).map((word, index) => ({ chipId: index, word })),
   )
@@ -61,21 +64,29 @@ export function ArrangeWordsActivity({
     const isCorrect = answer.every((chip, index) => chip.word === words[index])
     if (isCorrect) {
       setFeedback('correct')
+      sfx('correct')
     } else {
       setFeedback('incorrect')
+      sfx('tryAgain')
       onIncorrectAttempt()
     }
   }
 
   return (
     <div className="flex flex-col gap-5">
-      <p className="text-lg text-ink-700">{t('arrangeInstruction')}</p>
+      <MitraSays>{t('arrangeInstruction')}</MitraSays>
 
       <div>
         <h3 className="mb-2 text-sm font-semibold text-ink-500">{t('yourAnswer')}</h3>
         <ul
           aria-label={t('yourAnswer')}
-          className="flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-cream-300 bg-cream-50 p-3"
+          className={`flex min-h-20 flex-wrap items-center gap-2 rounded-3xl border-2 p-3 ${
+            solved
+              ? 'border-leaf-500 bg-leaf-100'
+              : feedback === 'incorrect'
+                ? 'animate-soft-shake border-lotus-300 bg-white'
+                : 'border-dashed border-cream-300 bg-white'
+          }`}
         >
           {answer.map((chip, index) => (
             <li key={chip.chipId}>
@@ -84,7 +95,7 @@ export function ArrangeWordsActivity({
                 onClick={() => removeChip(chip)}
                 aria-label={t('removeWord', { word: chip.word })}
                 disabled={solved}
-                className="min-h-11 rounded-2xl border-2 border-teal-600 bg-teal-100 px-4 py-1 text-lg font-semibold italic text-teal-800"
+                className="min-h-12 animate-bounce-in rounded-2xl border-2 border-teal-600 bg-teal-100 px-4 py-1 text-lg font-bold text-teal-800 shadow-[0_3px_0_0_var(--color-teal-600)]"
               >
                 {index + 1}. {chip.word}
               </button>
@@ -103,7 +114,7 @@ export function ArrangeWordsActivity({
                 onClick={() => addChip(chip)}
                 aria-label={t('addWord', { word: chip.word })}
                 disabled={solved}
-                className="min-h-11 rounded-2xl border-2 border-cream-300 bg-white px-4 py-1 text-lg font-semibold italic text-ink-900 hover:border-teal-300"
+                className="min-h-12 rounded-2xl border-2 border-cream-300 bg-white px-4 py-1 text-lg font-bold text-ink-900 shadow-[0_4px_0_0_var(--color-cream-300)] hover:border-teal-300 active:translate-y-[3px] active:shadow-none"
               >
                 {chip.word}
               </button>
@@ -112,25 +123,18 @@ export function ArrangeWordsActivity({
         </ul>
       </div>
 
-      <p role="status" className="min-h-6 font-semibold">
-        {feedback === 'correct' && (
-          <span className="text-leaf-700">{t('correctFeedback')}</span>
-        )}
-        {feedback === 'incorrect' && (
-          <span className="text-lotus-700">{t('incorrectFeedback')}</span>
-        )}
-      </p>
-
-      <div className="flex flex-wrap gap-3">
+      <LessonFooter
+        feedback={feedback === 'correct' ? 'correct' : feedback === 'incorrect' ? 'tryAgain' : 'none'}
+        message={
+          feedback === 'correct'
+            ? t('correctFeedback')
+            : feedback === 'incorrect'
+              ? t('incorrectFeedback')
+              : undefined
+        }
+      >
         {!solved && (
           <>
-            <Button
-              size="lg"
-              onClick={check}
-              disabled={answer.length !== words.length}
-            >
-              {t('checkAnswer')}
-            </Button>
             <Button
               variant="secondary"
               onClick={clearAnswer}
@@ -138,14 +142,21 @@ export function ArrangeWordsActivity({
             >
               {t('clearAnswer')}
             </Button>
+            <Button
+              size="lg"
+              onClick={check}
+              disabled={answer.length !== words.length}
+            >
+              {t('checkAnswer')}
+            </Button>
           </>
         )}
         {solved && (
-          <Button size="lg" onClick={onComplete}>
+          <Button size="lg" variant="success" onClick={onComplete}>
             {t('continueAction')}
           </Button>
         )}
-      </div>
+      </LessonFooter>
     </div>
   )
 }

@@ -1,8 +1,10 @@
 import { Button } from '../common/Button'
 import { SlokaTextBlock } from '../common/SlokaTextBlock'
 import { PlayLineControls } from '../audio/PlayLineControls'
+import { LessonFooter, MitraSays } from './LessonParts'
 import { useTranslation } from '../../hooks/useTranslation'
 import type { SlokaLine } from '../../types'
+import { lineSegmentId } from '../../utils/audioSegments'
 
 export interface ListenActivityProps {
   line: SlokaLine
@@ -17,35 +19,36 @@ export interface ListenActivityProps {
  */
 export function ListenActivity({ line, slokaId, lineMeaning, onContinue }: ListenActivityProps) {
   const { t } = useTranslation()
-  const segmentId =
-    slokaId && line.id.startsWith(`${slokaId}-`)
-      ? line.id.slice(slokaId.length + 1)
-      : line.id
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-lg text-ink-700">{t('listenInstruction')}</p>
-      <SlokaTextBlock
-        lines={[line]}
-        lineMeanings={lineMeaning ? [lineMeaning] : undefined}
-        size="lg"
-      />
+      <MitraSays>{t('listenInstruction')}</MitraSays>
       <PlayLineControls
+        variant="hero"
         text={line.transliteration}
         audioUrl={line.audioUrl}
         audioQuery={
           slokaId
             ? {
                 contentId: slokaId,
-                segmentId,
+                segmentId: lineSegmentId(line, slokaId),
                 purpose: 'canonical-chant',
                 language: 'sa-IN',
               }
             : undefined
         }
       />
-      <Button size="lg" onClick={onContinue} className="self-start">
-        {t('continueAction')}
-      </Button>
+      <div className="rounded-3xl bg-white p-5 text-center shadow-soft">
+        <SlokaTextBlock
+          lines={[line]}
+          lineMeanings={lineMeaning ? [lineMeaning] : undefined}
+          size="lg"
+        />
+      </div>
+      <LessonFooter>
+        <Button size="lg" onClick={onContinue}>
+          {t('continueAction')}
+        </Button>
+      </LessonFooter>
     </div>
   )
 }
