@@ -1,0 +1,33 @@
+{
+ "specVersion": 1,
+ "id": "level",
+ "title": "Level chant: one note throughout, lengthened pada endings",
+ "status": "PROTOTYPE authored by the SlokaSteps project (tune-layer study, 2026-12-12). Not a traditional or official tune, not taken from any recording. A qualified person must review it before any use with learners.",
+ "provenance": {
+  "kind": "project-authored-rule",
+  "basedOnRecording": false,
+  "author": "SlokaSteps tune-layer prototype stage",
+  "note": "Every akshara sits on the tonic. The only shaping is rhythm: laghu 1 matra, guru 2 matras, a longer pada-final akshara and a pause after each half-verse (after each pada for 11- and 12-syllable padas)."
+ },
+ "degrees": {"mid": 0},
+ "notes": {
+  "source": "rule",
+  "rule": {
+   "body": "mid",
+   "pickup": {"when": "never", "degree": "mid"},
+   "cadence": {"odd": {}, "even": {}}
+  },
+  "templates": {}
+ },
+ "timing": {
+  "matraSeconds": 0.25,
+  "laghuMatras": 1.0,
+  "guruMatras": 2.0,
+  "padaFinal": {"minMatras": 2.0, "extraMatras": {"pada": 1.0, "halfVerse": 2.0, "verse": 3.0}},
+  "pauseMatras": {
+   "default": {"pada": 0.0, "halfVerse": 2.0, "verse": 0.0},
+   "byPadaLength": {"11": {"pada": 1.5, "halfVerse": 2.0}, "12": {"pada": 1.5, "halfVerse": 2.0}}
+  }
+ },
+ "glideMs": 60
+}

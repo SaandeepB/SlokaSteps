@@ -1,0 +1,36 @@
+{
+ "specVersion": 1,
+ "id": "three-note",
+ "title": "Three-note chant: tonic, one note above, one note below; odd padas end open, even padas return to the tonic",
+ "status": "PROTOTYPE authored by the SlokaSteps project (tune-layer study, 2026-12-12). Not a traditional or official tune, not taken from any recording. A qualified person must review it before any use with learners.",
+ "provenance": {
+  "kind": "project-authored-rule",
+  "basedOnRecording": false,
+  "author": "SlokaSteps tune-layer prototype stage",
+  "note": "Rule, stated in full: (1) every akshara sits on the tonic unless a later line says otherwise; (2) pickup: if the first akshara of a pada is laghu it takes the note below; (3) odd padas (1st, 3rd) END OPEN: the last two aksharas take the note above; (4) even padas (2nd, 4th) RETURN: counting from the end, the 4th-last takes the note above, the 3rd-last the tonic, the 2nd-last the note below, the last the tonic. Positions are counted from the END of the pada, so the same rule serves 8-syllable (anushtubh) and 11-syllable (trishtubh) padas. The interval size (200 cents each way) is a free choice of this prototype."
+ },
+ "degrees": {"low": -200, "mid": 0, "high": 200},
+ "notes": {
+  "source": "rule",
+  "rule": {
+   "body": "mid",
+   "pickup": {"when": "firstSyllableLaghu", "degree": "low"},
+   "cadence": {
+    "odd": {"2": "high", "1": "high"},
+    "even": {"4": "high", "3": "mid", "2": "low", "1": "mid"}
+   }
+  },
+  "templates": {}
+ },
+ "timing": {
+  "matraSeconds": 0.25,
+  "laghuMatras": 1.0,
+  "guruMatras": 2.0,
+  "padaFinal": {"minMatras": 2.0, "extraMatras": {"pada": 0.5, "halfVerse": 1.0, "verse": 2.0}},
+  "pauseMatras": {
+   "default": {"pada": 0.0, "halfVerse": 2.0, "verse": 0.0},
+   "byPadaLength": {"11": {"pada": 1.5, "halfVerse": 2.0}, "12": {"pada": 1.5, "halfVerse": 2.0}}
+  }
+ },
+ "glideMs": 60
+}

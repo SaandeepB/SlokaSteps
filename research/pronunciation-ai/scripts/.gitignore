@@ -18,3 +18,7 @@ aux_ctc_dump.json
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Measurements derived from a commercial recording used only for private
+# study (see 15-*.md). Never commit it or use it as a voice prompt.
+tune/specs/measured-msv-anushtubh.json
