@@ -1,5 +1,17 @@
 # QA_REPORT.md — Sloka Steps
 
+> **2026-10-24 addendum — re-validation on macOS (graded Chant Test included).**
+> Run on macOS (Darwin 25.6), Node v22.23.4 / npm 10.9.9 via Volta.
+> `npm ci` + `npm run check` pass end-to-end: `tsc -b` 0 errors, ESLint clean,
+> **244 tests passed + 3 skipped** across 33 files, production build clean.
+> This is the first recorded run covering the graded Chant Test suites
+> (`chantGrading`, `chantSimilarity`, `chantTestActivity`,
+> `model/similarityParity`) and the test-grade star rules in `v2Progress`.
+> The 3 skips are the asset-dependent parity tests (1 in `chantModelParity`,
+> 2 in `similarityParity`), which run only when the git-ignored model assets
+> and research clips are provisioned locally. No browser click-through was
+> performed in this pass.
+
 > **2026-09-18 addendum — on-device Chant Coach + two new sloka paths.**
 > `npm run check` passes end-to-end: `tsc -b` 0 errors, ESLint 0/0, **222
 > tests + 1 skipped** across 29 files, production build clean. New coverage:

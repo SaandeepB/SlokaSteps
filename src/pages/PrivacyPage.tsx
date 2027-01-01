@@ -26,6 +26,11 @@ export function PrivacyPage() {
           </p>
         ))}
       </Card>
+      <Card className="flex flex-col gap-2">
+        <h2 className="text-xl font-bold text-ink-900">{t('creditsHeading')}</h2>
+        <p className="text-sm text-ink-700">{t('creditsHumanVoices')}</p>
+        <p className="text-sm text-ink-700">{t('creditsChantVoice')}</p>
+      </Card>
     </div>
   )
 }

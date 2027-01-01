@@ -3,7 +3,10 @@ import { Button } from '../common/Button'
 import { SlokaTextBlock } from '../common/SlokaTextBlock'
 import { PlayLineControls } from '../audio/PlayLineControls'
 import { RecorderPanel } from '../audio/RecorderPanel'
+import { LessonFooter, MitraSays } from './LessonParts'
+import { lineSegmentId } from '../../utils/audioSegments'
 import { useTranslation } from '../../hooks/useTranslation'
+import { useSoundEffects } from '../../hooks/useSoundEffects'
 import type { SlokaLine } from '../../types'
 
 export interface RepeatActivityProps {
@@ -25,47 +28,59 @@ export function RepeatActivity({
   onRecordingAttempted,
 }: RepeatActivityProps) {
   const { t } = useTranslation()
+  const sfx = useSoundEffects()
   const [attempted, setAttempted] = useState(false)
-  const segmentId =
-    slokaId && line.id.startsWith(`${slokaId}-`)
-      ? line.id.slice(slokaId.length + 1)
-      : line.id
+  const [recorded, setRecorded] = useState(false)
 
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-lg text-ink-700">{t('repeatInstruction')}</p>
-      <SlokaTextBlock lines={[line]} size="lg" />
+      <MitraSays>{t('repeatInstruction')}</MitraSays>
+      <div className="rounded-3xl bg-white p-5 text-center shadow-soft">
+        <SlokaTextBlock lines={[line]} size="lg" />
+      </div>
       <PlayLineControls
+        variant="hero"
         text={line.transliteration}
         audioUrl={line.audioUrl}
         audioQuery={
           slokaId
             ? {
                 contentId: slokaId,
-                segmentId,
+                segmentId: lineSegmentId(line, slokaId),
                 purpose: 'canonical-chant',
                 language: 'sa-IN',
               }
             : undefined
         }
       />
-      <RecorderPanel
-        expectedText={line.transliteration}
-        expectedDevanagari={line.devanagari}
-        slokaId={slokaId}
-        onAttempted={() => {
-          setAttempted(true)
-          onRecordingAttempted()
-        }}
-      />
-      <Button
-        size="lg"
-        onClick={onContinue}
-        disabled={!attempted}
-        className="self-start"
+      <div className="rounded-3xl border-2 border-dashed border-lotus-300 bg-lotus-100/40 p-5">
+        <RecorderPanel
+          expectedText={line.transliteration}
+          expectedDevanagari={line.devanagari}
+          slokaId={slokaId}
+          onAttempted={() => {
+            setAttempted(true)
+            onRecordingAttempted()
+          }}
+          onRecorded={() => {
+            sfx('correct')
+            setRecorded(true)
+          }}
+        />
+      </div>
+      <LessonFooter
+        feedback={recorded ? 'correct' : 'none'}
+        message={recorded ? t('feedbackChanted') : undefined}
       >
-        {t('continueAction')}
-      </Button>
+        <Button
+          size="lg"
+          variant={recorded ? 'success' : 'primary'}
+          onClick={onContinue}
+          disabled={!attempted}
+        >
+          {t('continueAction')}
+        </Button>
+      </LessonFooter>
     </div>
   )
 }

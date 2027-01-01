@@ -1,19 +1,22 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Pause, Play, RotateCcw, Square, Turtle } from 'lucide-react'
+import { Pause, Play, RotateCcw, Square, Turtle, UsersRound, Volume2 } from 'lucide-react'
 import { Button } from '../common/Button'
 import { useLinePlayback } from '../../hooks/useLinePlayback'
 import { useTranslation } from '../../hooks/useTranslation'
 import {
   EMPTY_AUDIO_MANIFEST,
+  listHumanVoices,
   loadAudioManifest,
   resolveAudio,
 } from '../../services/audioManifest'
 import type { AudioAssetQuery, AudioLanguage, AudioManifest } from '../../types/audio'
+import { FEATURE_FLAGS } from '../../config/featureFlags'
+import { usePreferredVoice } from '../../hooks/usePreferredVoice'
 
 export interface PlayLineControlsProps {
   /** Text handed to the prototype practice voice. */
   text: string
-  /** Reviewed local audio asset, when one exists (none ship in Version 1). */
+  /** Reviewed local audio asset attached directly to a line (legacy V1 field). */
   audioUrl?: string
   /** Stable manifest lookup. Reviewed assets resolve before browser speech. */
   audioQuery?: Omit<AudioAssetQuery, 'mode' | 'fallbackText'>
@@ -22,6 +25,8 @@ export interface PlayLineControlsProps {
   /** Label for the main play button; defaults to "Listen". */
   playLabelKey?: 'listen' | 'listenFull'
   onPlaybackStateChange?: (state: 'idle' | 'playing' | 'paused') => void
+  /** "hero": a big round speaker button for lesson steps. */
+  variant?: 'default' | 'hero'
 }
 
 /**
@@ -36,8 +41,11 @@ export function PlayLineControls({
   language = 'sa-IN',
   playLabelKey = 'listen',
   onPlaybackStateChange,
+  variant = 'default',
 }: PlayLineControlsProps) {
   const { t } = useTranslation()
+  const speechAllowed = FEATURE_FLAGS.browserSpeechFallbackEnabled
+  const [preferredVoiceId, setPreferredVoiceId] = usePreferredVoice()
   const [manifest, setManifest] = useState<AudioManifest>(EMPTY_AUDIO_MANIFEST)
   const [manifestLoadState, setManifestLoadState] = useState<
     'not-requested' | 'loading' | 'ready'
@@ -71,9 +79,15 @@ export function PlayLineControls({
             ...audioQuery,
             mode: 'normal',
             fallbackText: text,
+            allowBrowserFallback: speechAllowed,
+            preferredVoiceId,
           })
         : null,
-    [audioQuery, manifest, text],
+    [audioQuery, manifest, preferredVoiceId, speechAllowed, text],
+  )
+  const humanVoices = useMemo(
+    () => (audioQuery ? listHumanVoices(manifest, audioQuery) : []),
+    [audioQuery, manifest],
   )
   const reviewedUrl = normalResolution?.kind === 'static' ? normalResolution.url : audioUrl
   const {
@@ -86,8 +100,10 @@ export function PlayLineControls({
     pause,
     resume,
   } = useLinePlayback(reviewedUrl)
-  const isUnavailable =
-    normalResolution?.kind === 'unavailable' && typeof audioUrl !== 'string'
+  const hasNoRecording =
+    typeof audioUrl !== 'string' &&
+    (normalResolution === null ? !speechAllowed : normalResolution.kind === 'unavailable')
+  const isUnavailable = hasNoRecording
 
   useEffect(() => {
     onPlaybackStateChange?.(
@@ -98,7 +114,7 @@ export function PlayLineControls({
   if (!isManifestLoading && (!supported || isUnavailable)) {
     return (
       <p role="status" className="rounded-xl bg-sky-100 p-3 text-ink-700">
-        {t('speechUnavailable')}
+        {isUnavailable && !speechAllowed ? t('chantAudioComingSoon') : t('speechUnavailable')}
       </p>
     )
   }
@@ -106,9 +122,16 @@ export function PlayLineControls({
   const startPlayback = (mode: 'normal' | 'slow') => {
     if (isManifestLoading) return
     const resolution = audioQuery
-      ? resolveAudio(manifest, { ...audioQuery, mode, fallbackText: text })
+      ? resolveAudio(manifest, {
+          ...audioQuery,
+          mode,
+          fallbackText: text,
+          allowBrowserFallback: speechAllowed,
+          preferredVoiceId,
+        })
       : null
     if (resolution?.kind === 'unavailable' && !audioUrl) return
+    if (!resolution && !audioUrl && !speechAllowed) return
 
     setHasPlayed(true)
     if (resolution?.kind === 'static') {
@@ -125,6 +148,91 @@ export function PlayLineControls({
           ? resolution.playbackRate
           : undefined,
     })
+  }
+
+  const currentAsset = normalResolution?.kind === 'static' ? normalResolution.asset : null
+  const switchVoice = () => {
+    const current = currentAsset?.voiceId
+    const index = current ? humanVoices.indexOf(current) : -1
+    setPreferredVoiceId(humanVoices[(index + 1) % humanVoices.length])
+  }
+  const voiceNote =
+    currentAsset?.source === 'human' && currentAsset.credit
+      ? t('voiceNoteHuman', { name: currentAsset.credit.performer })
+      : currentAsset?.source === 'vagdhenu'
+        ? t('voiceNoteChant')
+        : t('voiceNote')
+
+  if (variant === 'hero') {
+    const isPlaying = playing !== null
+    return (
+      <div className="flex flex-col items-center gap-3" aria-busy={isManifestLoading}>
+        <div className="flex items-end justify-center gap-6">
+          <button
+            type="button"
+            onClick={() => (isPlaying ? stop() : startPlayback('normal'))}
+            disabled={isManifestLoading}
+            className="group flex flex-col items-center gap-2 disabled:opacity-50"
+          >
+            <span
+              className={`relative flex h-24 w-24 items-center justify-center rounded-full bg-teal-600 text-white shadow-[0_6px_0_0_var(--color-teal-800)] transition-transform group-hover:bg-teal-500 group-active:translate-y-1 group-active:shadow-[0_2px_0_0_var(--color-teal-800)] ${
+                isPlaying && playing === 'normal' ? 'ring-8 ring-teal-200' : ''
+              }`}
+            >
+              {isPlaying && playing === 'normal' ? (
+                <Square size={34} aria-hidden="true" fill="currentColor" />
+              ) : (
+                <Volume2 size={42} aria-hidden="true" />
+              )}
+            </span>
+            <span className="text-base font-bold text-teal-800">
+              {isPlaying && playing === 'normal'
+                ? t('stop')
+                : t(hasPlayed ? 'replay' : playLabelKey)}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => (isPlaying ? stop() : startPlayback('slow'))}
+            disabled={isManifestLoading}
+            className="group flex flex-col items-center gap-2 disabled:opacity-50"
+          >
+            <span
+              className={`flex h-16 w-16 items-center justify-center rounded-full bg-saffron-300 text-ink-900 shadow-[0_5px_0_0_var(--color-saffron-600)] transition-transform group-hover:bg-saffron-400 group-active:translate-y-1 group-active:shadow-[0_1px_0_0_var(--color-saffron-600)] ${
+                playing === 'slow' ? 'ring-8 ring-saffron-200' : ''
+              }`}
+            >
+              {playing === 'slow' ? (
+                <Square size={24} aria-hidden="true" fill="currentColor" />
+              ) : (
+                <Turtle size={30} aria-hidden="true" />
+              )}
+            </span>
+            <span className="text-sm font-bold text-ink-700">
+              {playing === 'slow' ? t('stop') : t('slowPlay')}
+            </span>
+          </button>
+        </div>
+        {humanVoices.length > 1 && !isPlaying && (
+          <button
+            type="button"
+            onClick={switchVoice}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-bold text-teal-700 hover:bg-teal-100"
+          >
+            <UsersRound size={18} aria-hidden="true" />
+            {t('anotherVoice')}
+          </button>
+        )}
+        {playbackFailed && (
+          <p role="status" className="rounded-xl bg-sky-100 p-3 text-sm text-ink-700">
+            {t('playbackError')}
+          </p>
+        )}
+        <p className="text-center text-xs text-ink-500" aria-live="polite">
+          {voiceNote}
+        </p>
+      </div>
+    )
   }
 
   return (
@@ -150,6 +258,12 @@ export function PlayLineControls({
           <Turtle size={20} aria-hidden="true" />
           {t('slowPlay')}
         </Button>
+        {humanVoices.length > 1 && playing === null && (
+          <Button variant="secondary" onClick={switchVoice} disabled={isManifestLoading}>
+            <UsersRound size={20} aria-hidden="true" />
+            {t('anotherVoice')}
+          </Button>
+        )}
         {playing !== null && (
           <>
             <Button variant="secondary" onClick={paused ? resume : pause}>
@@ -172,7 +286,9 @@ export function PlayLineControls({
           {t('playbackError')}
         </p>
       )}
-      <p className="text-xs text-ink-500">{t('voiceNote')}</p>
+      <p className="text-xs text-ink-500" aria-live="polite">
+        {voiceNote}
+      </p>
     </div>
   )
 }

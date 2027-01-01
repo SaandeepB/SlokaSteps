@@ -86,6 +86,10 @@ export const en = {
 
     // Feedback
     correctFeedback: "That's right! Well done!",
+    feedbackCorrectTitle: 'Shabash!',
+    feedbackTryAgainTitle: 'Almost there!',
+    feedbackListened: 'Lovely listening. Ready for the next step?',
+    feedbackChanted: 'Beautiful chanting!',
     incorrectFeedback: 'Not quite. Take a breath and try again!',
     feedbackGreatEffort: 'Great effort!',
     feedbackNiceChanting: 'Nice chanting!',
@@ -302,7 +306,7 @@ export const en = {
     scriptRoman: 'Roman transliteration',
     scriptRegionalAndRoman: 'Regional script and transliteration',
     calmModeLabel: 'Calm mode',
-    calmModeHelp: 'Uses fewer distractions, softer effects, and no confetti.',
+    calmModeHelp: 'Uses fewer distractions, no sound effects, and no confetti.',
     microphoneLabel: 'Allow microphone practice',
     cloudEvaluationLabel: 'Allow future cloud chant evaluation',
     retainRecordingsLabel: 'Retain practice recordings',
@@ -343,6 +347,63 @@ export const en = {
     skipToContent: 'Skip to content',
     starsAria: '{stars} of 3 stars',
     closeDialog: 'Close',
+
+    // Welcome highlights
+    welcomeHighlightListen: 'Listen to each line',
+    welcomeHighlightChant: 'Chant along with Mitra',
+    welcomeHighlightBadges: 'Earn stars and badges',
+
+    // Learn hub
+    learnGreeting: 'Namaste, {name}!',
+    learnGreetingNoName: 'Namaste!',
+    learnIntro: 'Choose a calm path and learn one small step at a time.',
+    suggestionLabel: 'Your next step',
+    suggestionContinueSloka: 'Continue {title}',
+    suggestionContinueSlokaBody: 'Pick up at your saved step whenever you are ready.',
+    suggestionContinueStory: 'Continue {title}',
+    suggestionContinueStoryBody: 'Return to the next calm story moment.',
+    suggestionStartSloka: 'Start {title}',
+    suggestionStartSlokaBody: 'Lesson {n} · about {min} minutes. Mitra will guide you.',
+    suggestionDefaultSloka: 'Take one small sloka step',
+    suggestionDefaultStory: 'Begin a short story chapter',
+    suggestionDefaultBody: 'A few focused minutes is a wonderful way to learn today.',
+    suggestionAllDone: 'You finished every lesson so far!',
+    suggestionAllDoneBody: 'Practise a favourite sloka, or explore the path again.',
+    searchPlaceholder: 'Sloka, chapter, character, or value',
+    searchNoResults: 'No matching learning content yet.',
+    bookmarksSavedCount: '{count} saved on this device',
+
+    // Content review status (prototype content)
+    aboutEarlyVersionTitle: 'About this early version',
+    privacyAndCredits: 'Privacy & credits',
+    pathReviewNote:
+      'These lessons are an early version. The Sanskrit text and meanings are still being reviewed.',
+    lessonReviewNote:
+      'Early version — the Sanskrit text and meaning of this lesson are still being reviewed.',
+    contentStatusDraft: 'Draft',
+    contentStatusReview: 'Editorial review',
+    contentStatusApproved: 'Approved',
+
+    // Stories hub
+    storyChaptersProgress: '{completed} of {total} chapters',
+    storyChapterProgressOne: '{completed} of 1 chapter',
+    storyMinutes: 'About {min} min',
+    storyExplore: 'Explore path',
+    storyContinue: 'Continue path',
+
+    chantAudioComingSoon:
+      'Chant audio for this part is coming soon. You can read the line and continue.',
+
+    // Generated chant voice and credits
+    voiceNoteChant:
+      'Chanted by Vāgdhenu (a generated voice).',
+    voiceNoteHuman: 'Chanted by {name}.',
+    anotherVoice: 'Another voice',
+    creditsHeading: 'Credits',
+    creditsHumanVoices:
+      'Sloka recordings by real reciters, used with thanks: Acharya Kota Mahesh of Vedavaani Satsang ("Slokas for children", archive.org, Public Domain Mark), Swami Atmananda (Guru Stotram, Wikimedia Commons, CC0) and dharmaclass.blogspot.com (Vakratunda, archive.org, public domain). Each clip is a short excerpt of the original recording, trimmed and level-matched only.',
+    creditsChantVoice:
+      'Where no human recording is available yet, chanting is generated with Vāgdhenu, a Sanskrit chant voice by Prof. Prathosh, Indian Institute of Science, Bengaluru (Apache-2.0, github.com/prathoshap/vagdhenu), built on AI4Bharat IndicF5 and NVIDIA BigVGAN. The recordings were made on our own computer and checked by the Sloka Steps team. They are not a recording of a Sanskrit teacher.',
   },
 } as const
 

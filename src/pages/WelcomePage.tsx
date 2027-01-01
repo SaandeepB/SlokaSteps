@@ -1,11 +1,18 @@
 import { Link } from 'react-router-dom'
-import { ShieldCheck, Sparkles } from 'lucide-react'
+import { Award, Headphones, Mic, ShieldCheck, Sparkles } from 'lucide-react'
+import type { TranslationKey } from '../content/translations'
 import { Mitra } from '../components/common/Mitra'
 import { LanguageSelector } from '../components/common/LanguageSelector'
 import { useAppState } from '../hooks/useAppState'
 import { useTranslation } from '../hooks/useTranslation'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { routes } from '../routes/paths'
+
+const highlights: { key: TranslationKey; icon: typeof Headphones; tone: string }[] = [
+  { key: 'welcomeHighlightListen', icon: Headphones, tone: 'bg-teal-100 text-teal-700' },
+  { key: 'welcomeHighlightChant', icon: Mic, tone: 'bg-lotus-100 text-lotus-700' },
+  { key: 'welcomeHighlightBadges', icon: Award, tone: 'bg-saffron-100 text-saffron-700' },
+]
 
 export function WelcomePage() {
   const { state } = useAppState()
@@ -45,24 +52,19 @@ export function WelcomePage() {
 
       <LanguageSelector kind={state.profile ? 'display' : 'onboarding'} />
 
-      {/* Decorative cultural pattern — sparse, original. */}
-      <div aria-hidden="true" className="flex items-center gap-3 text-lotus-300">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <svg key={i} width="22" height="22" viewBox="0 0 22 22">
-            <path
-              d="M11 2 C8.5 6 8.5 9.5 11 12 C13.5 9.5 13.5 6 11 2Z"
-              fill="currentColor"
-            />
-            <path
-              d="M4 13 Q11 17.5 18 13 Q11 21 4 13Z"
-              fill="currentColor"
-              opacity="0.6"
-            />
-          </svg>
+      <ul className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
+        {highlights.map(({ key, icon: Icon, tone }) => (
+          <li
+            key={key}
+            className="flex items-center gap-3 rounded-2xl border border-cream-200 bg-white px-4 py-3 text-left shadow-soft sm:flex-col sm:text-center"
+          >
+            <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${tone}`}>
+              <Icon size={22} aria-hidden="true" />
+            </span>
+            <span className="font-semibold text-ink-900">{t(key)}</span>
+          </li>
         ))}
-      </div>
-
-      <p className="max-w-md text-sm text-ink-500">{t('prototypeNote')}</p>
+      </ul>
     </div>
   )
 }

@@ -1,54 +1,65 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Sloka Steps design tokens — warm, calm, original palette. */
-  --color-cream-50: #fff9f0;
-  --color-cream-100: #fdf3e3;
-  --color-cream-200: #f8e8ce;
-  --color-cream-300: #efd9b4;
+  /* Sloka Steps design tokens: a bright, warm, original palette.
+     Peacock teal (primary), marigold (reward and highlight), leaf (success),
+     lotus (gentle "try again", never alarm red), and sky and lavender for calm
+     panels. Text pairs used in the app meet WCAG AA (4.5:1). */
+  --color-cream-50: #fffaf2;
+  --color-cream-100: #fff3e1;
+  --color-cream-200: #fbe7c9;
+  --color-cream-300: #f3d6a8;
 
-  --color-saffron-100: #fdeed3;
-  --color-saffron-300: #f6c15c;
-  --color-saffron-400: #f0a93f;
-  --color-saffron-500: #e8912d;
-  --color-saffron-600: #c1701a;
-  --color-saffron-700: #9c5a12;
+  --color-saffron-50: #fff8e8;
+  --color-saffron-100: #fff0d2;
+  --color-saffron-200: #ffe3a3;
+  --color-saffron-300: #ffd36b;
+  --color-saffron-400: #ffbe3d;
+  --color-saffron-500: #ffa51f;
+  --color-saffron-600: #e58a00;
+  --color-saffron-700: #9a5800;
 
-  --color-teal-100: #ddefee;
-  --color-teal-300: #7fbcba;
-  --color-teal-500: #2a7f7f;
-  --color-teal-600: #1d6a6a;
-  --color-teal-700: #155150;
-  --color-teal-800: #0f3d3c;
+  --color-teal-50: #eefbf8;
+  --color-teal-100: #d6f5ef;
+  --color-teal-200: #aeeadf;
+  --color-teal-300: #6fd3c2;
+  --color-teal-500: #14a08f;
+  --color-teal-600: #0b7c70;
+  --color-teal-700: #08655b;
+  --color-teal-800: #07524b;
 
-  --color-sky-100: #e3f1f8;
-  --color-sky-300: #a9d3e8;
-  --color-sky-500: #5b9ec7;
-  --color-sky-700: #33698c;
+  --color-sky-100: #e1f1fa;
+  --color-sky-300: #9fd2ee;
+  --color-sky-500: #3d9bd6;
+  --color-sky-700: #2b6488;
 
-  --color-lavender-100: #efeaf9;
-  --color-lavender-300: #cdbfeb;
-  --color-lavender-500: #9b85cf;
-  --color-lavender-700: #6a548f;
+  --color-lavender-100: #f0eafd;
+  --color-lavender-300: #cfbdf5;
+  --color-lavender-500: #9776dd;
+  --color-lavender-700: #634596;
 
-  --color-lotus-100: #fbe9ee;
-  --color-lotus-300: #f2bfce;
-  --color-lotus-500: #d9829b;
-  --color-lotus-700: #a54e68;
+  --color-lotus-100: #ffe7ee;
+  --color-lotus-300: #ffb5c9;
+  --color-lotus-500: #f07198;
+  --color-lotus-600: #c2416d;
+  --color-lotus-700: #a8345c;
 
-  --color-ink-500: #6e6153;
-  --color-ink-700: #4e4235;
-  --color-ink-900: #33291e;
+  --color-ink-500: #6a5b4b;
+  --color-ink-700: #4a3d2f;
+  --color-ink-900: #2e2418;
 
-  --color-leaf-100: #e9f3e1;
-  --color-leaf-500: #6fa84e;
-  --color-leaf-700: #44702c;
+  --color-leaf-100: #e2f6da;
+  --color-leaf-300: #a6e08f;
+  --color-leaf-500: #58b947;
+  --color-leaf-600: #287a25;
+  --color-leaf-700: #256f22;
 
-  /* Script-aware font stacks: system fonts with broad Indic coverage,
-     no runtime font downloads. */
-  --font-sans: 'Segoe UI', 'Noto Sans', system-ui, -apple-system, sans-serif;
-  --font-devanagari: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', 'Segoe UI',
-    sans-serif;
+  /* Baloo 2 (rounded, child-friendly, Latin + Devanagari) is bundled with the
+     app (src/assets/fonts). System fonts remain the fallback, and cover the
+     other Indic scripts. */
+  --font-sans: 'Baloo 2', 'Segoe UI', 'Noto Sans', system-ui, -apple-system, sans-serif;
+  --font-devanagari: 'Baloo 2', 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal',
+    'Kohinoor Devanagari', sans-serif;
   --font-telugu: 'Nirmala UI', 'Noto Sans Telugu', 'Gautami', sans-serif;
   --font-kannada: 'Nirmala UI', 'Noto Sans Kannada', 'Tunga', sans-serif;
   --font-tamil: 'Nirmala UI', 'Noto Sans Tamil', 'Latha', sans-serif;
@@ -59,6 +70,11 @@
   --animate-gentle-pop: gentle-pop 0.45s ease-out both;
   --animate-gentle-float: gentle-float 3.5s ease-in-out infinite;
   --animate-sparkle: sparkle 1.6s ease-in-out infinite;
+  /* Opacity only: a transform here would trap the fixed lesson footer. */
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-slide-up: slide-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-bounce-in: bounce-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+  --animate-soft-shake: soft-shake 0.4s ease-in-out both;
 
   @keyframes gentle-pop {
     0% {
@@ -79,6 +95,47 @@
       transform: translateY(-6px);
     }
   }
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-up {
+    0% {
+      transform: translateY(100%);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+  @keyframes bounce-in {
+    0% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes soft-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-5px);
+    }
+    75% {
+      transform: translateX(5px);
+    }
+  }
   @keyframes sparkle {
     0%,
     100% {
@@ -94,6 +151,13 @@
 
 html {
   background-color: var(--color-cream-50);
+}
+
+/* Headings and other elements that only receive focus from code (route and
+   step changes, tabindex="-1") are not controls: no focus ring. */
+[tabindex='-1']:focus,
+[tabindex='-1']:focus-visible {
+  outline: none;
 }
 
 body {
@@ -144,6 +208,20 @@ body {
   outline: 3px solid var(--color-sky-500);
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+/* The main region receives programmatic focus on route changes (so screen
+   readers start at the new page). It is not an interactive control, so it
+   should not draw a ring around the whole page. */
+#main-content:focus,
+#main-content:focus-visible {
+  outline: none;
+}
+
+/* Native radios and checkboxes use the brand colour instead of browser blue. */
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: var(--color-teal-600);
 }
 
 /* Reduced motion: honor both the OS preference and the in-app setting

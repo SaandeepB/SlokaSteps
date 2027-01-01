@@ -12,6 +12,7 @@ import {
 const allowedSources = new Set([
   'human',
   'sarvam',
+  'vagdhenu',
   'suno',
   'google',
   'azure',
@@ -29,6 +30,12 @@ const allowedPurposes = new Set([
   'reward-jingle',
 ])
 const allowedLanguages = new Set(['en-IN', 'hi-IN', 'te-IN', 'kn-IN', 'ta-IN', 'mr-IN', 'sa-IN'])
+/**
+ * Generated chant voices the project owner has explicitly approved for
+ * canonical chanting (decision recorded in CONTENT_REVIEW.md, 2026-12-23).
+ * Every other approved canonical chant must still be a human recording.
+ */
+const ownerApprovedChantVoices = new Set(['vagdhenu'])
 const checksumPattern = /^[a-f0-9]{64}$/
 const errors = []
 const warnings = []
@@ -107,12 +114,31 @@ for (const [index, asset] of manifest.assets.entries()) {
   if (
     asset.reviewStatus === 'approved' &&
     asset.purpose === 'canonical-chant' &&
-    asset.source !== 'human'
+    asset.source !== 'human' &&
+    !ownerApprovedChantVoices.has(asset.source)
   ) {
     errors.push(`${label}: approved canonical chanting must be human-recorded`)
   }
   if (asset.source === 'human' && asset.url.includes('/generated/')) {
     errors.push(`${label}: human audio cannot live in a generated directory`)
+  }
+  // Recordings from outside the project must say who performed them and
+  // under which terms; the app shows the performer next to the audio.
+  if (asset.source === 'human' && asset.url.startsWith('/audio/slokas/human/')) {
+    const credit = asset.credit
+    if (
+      !credit ||
+      typeof credit.performer !== 'string' ||
+      !credit.performer.trim() ||
+      typeof credit.license !== 'string' ||
+      !credit.license.trim() ||
+      typeof credit.sourceUrl !== 'string' ||
+      !credit.sourceUrl.startsWith('https://')
+    ) {
+      errors.push(`${label}: external human recordings need credit.performer, credit.license and an https credit.sourceUrl`)
+    } else if (/\b(NC|ND)\b|non-?commercial|no-?deriv/i.test(credit.license)) {
+      errors.push(`${label}: licence "${credit.license}" does not allow cutting or commercial use`)
+    }
   }
   if (
     !['human', 'browser-fallback'].includes(asset.source) &&

@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
+import './assets/fonts/baloo-2/baloo-2.css'
 import './styles/index.css'
 import { App } from './app/App'
 import { AppStateProvider } from './context/AppStateProvider'

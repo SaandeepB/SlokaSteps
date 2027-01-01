@@ -26,7 +26,7 @@ export function SlokaTextBlock({
 }: SlokaTextBlockProps) {
   const { t, language } = useTranslation()
   const { state } = useAppState()
-  const devanagariSize = size === 'lg' ? 'text-3xl' : 'text-2xl'
+  const devanagariSize = size === 'lg' ? 'text-4xl' : 'text-2xl'
   const preference = state.preferences.scriptPreference
   const devanagariIsRegional =
     language === 'en-IN' || language === 'hi-IN' || language === 'mr-IN'
@@ -48,7 +48,10 @@ export function SlokaTextBlock({
   return (
     <div className="flex flex-col gap-5">
       {lines.map((line, index) => (
-        <div key={line.id} className="relative flex flex-col gap-1 pr-12">
+        <div
+          key={line.id}
+          className={`relative flex flex-col gap-1 ${onToggleLineBookmark ? 'pr-12' : ''}`}
+        >
           {onToggleLineBookmark && (
             <button
               type="button"
@@ -80,7 +83,7 @@ export function SlokaTextBlock({
             </p>
           )}
           {wantsRoman && (
-            <p lang="sa-Latn" className="text-lg italic text-ink-700">
+            <p lang="sa-Latn" className="text-lg font-medium text-ink-700">
               {line.transliteration}
             </p>
           )}

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { BookOpen, CheckCircle2, Flame, Sparkles } from 'lucide-react'
 import { getNextSloka, getSlokaById } from '../content/slokas'
@@ -10,6 +11,7 @@ import {
 import { useAppState } from '../hooks/useAppState'
 import { useTranslation } from '../hooks/useTranslation'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useSoundEffects } from '../hooks/useSoundEffects'
 import { todayIsoDate } from '../utils/dates'
 import { Button } from '../components/common/Button'
 import { Card } from '../components/common/Card'
@@ -30,6 +32,16 @@ export function CompletePage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   useDocumentTitle(contentType === 'story' ? 'Chapter complete' : t('lessonComplete'))
+  const sfx = useSoundEffects()
+  const celebrated = useRef(false)
+  const hasCompletion = state.lastCompletion !== null && state.lastCompletion !== undefined
+  useEffect(() => {
+    // One celebration chime per completion (muted in calm mode).
+    if (hasCompletion && !celebrated.current) {
+      celebrated.current = true
+      sfx('complete')
+    }
+  }, [hasCompletion, sfx])
 
   if (contentType === 'story') {
     const chapter = getStoryChapterById(contentId)
